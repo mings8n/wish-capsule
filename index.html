@@ -114,6 +114,7 @@ nav a{color:var(--cream);text-decoration:none;padding:0 18px;line-height:44px;bo
 #home>div:first-child{padding-top:64px}#home p{max-width:30em}#home>div:first-child p{color:var(--ink)}
 #home .cap{width:clamp(130px,20vh,220px);height:auto}
 .dock{position:fixed;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding-inline:16px}
+#skyNote{position:absolute;bottom:calc(100% + 10px);left:50%;translate:-50%;width:max-content;max-width:calc(100vw - 32px);background:#ffb3be;color:var(--ink);border-radius:99px;padding:6px 18px;text-align:center}.lan.no b{background:#ffb3be;color:var(--ink)}
 .dock button:not(.main){background:#2f4f82f0}
 #soil{text-align:center;display:grid;align-content:center;justify-items:center;gap:12px;padding-bottom:110px;overflow:auto}
 #soil .big{font-size:clamp(64px,17vw,150px);line-height:1;color:var(--mint)}#soil .cap{width:min(290px,60vw);height:auto;margin-top:12px}#soil p{max-width:32em}
@@ -130,7 +131,7 @@ nav a{color:var(--cream);text-decoration:none;padding:0 18px;line-height:44px;bo
 <div><svg class="cap" viewBox="0 0 200 90" aria-hidden="true"><use href="#cap"/></svg><button class="main mint" data-open="bury">타임캡슐 묻기</button><p><span class="when"></span>에 열려요</p></div>
 </section>
 <section class="view" id="sky" hidden><h2 class="sr" style="position:absolute;clip-path:inset(50%)">등불 하늘</h2>
-<div class="dock"><button class="main" data-open="wish">등불 날리기</button><button id="findMine">내 등불 찾기</button><button id="hostBack" hidden>밍쑨이 화면으로</button></div></section>
+<div class="dock"><button class="main" data-open="wish">등불 날리기</button><button id="findMine">내 등불 찾기</button><button id="hostBack" hidden>밍쑨이 화면으로</button><p id="skyNote" hidden>관리용 하늘이에요. 방송에 띄우지 마세요!</p></div></section>
 <section class="view" id="soil" hidden>
 <h2 id="ddTitle">캡슐이 열리기까지</h2><div class="big" id="dday"></div><p id="ddNote"></p><svg class="cap" id="bigCap" viewBox="0 0 200 90" aria-hidden="true"><use href="#cap"/></svg>
 <div class="dock"><button class="main mint" id="buryBtn" data-open="bury">타임캡슐 묻기</button><button data-open="dig" id="digBtn">내 캡슐 열기</button></div></section>
@@ -213,7 +214,7 @@ textarea{min-height:140px;resize:vertical;display:block}input:disabled{backgroun
 
 <dialog id="mineBox" aria-labelledby="t5"><div><h2 id="t5"><svg class="h0" viewBox="0 0 80 100" aria-hidden="true"><use href="#lantern"/></svg>내 등불</h2><p class="hint">이 기기에서 날린 등불이에요.</p><div id="mineRows"></div><div class="act"><button data-close>닫기</button></div></div></dialog>
 
-<dialog id="read" aria-labelledby="readNick"><div><h2 id="readNick"></h2><p id="readText"></p><p class="hint" id="readMeta"></p><div class="act"><button id="readEdit" class="main" hidden>수정하기</button><button id="readDone" hidden>읽음 표시</button><button data-close>닫기</button></div></div></dialog>
+<dialog id="read" aria-labelledby="readNick"><div><h2 id="readNick"></h2><p id="readText"></p><p class="hint" id="readMeta"></p><div class="act"><button id="readEdit" class="main" hidden>수정하기</button><button id="readDone" hidden>읽음 표시</button><button id="readDel" hidden>삭제</button><button data-close>닫기</button></div></div></dialog>
 
 <aside id="demo" hidden><p>미리보기예요. 등불은 예시이고, 쓴 글은 새로고침하면 사라져요.</p><button id="warp">마감 뒤로 넘겨보기</button><button id="toHost">밍쑨이 화면 보기</button></aside>
 <div id="toast" role="status" hidden></div>
@@ -250,7 +251,7 @@ function demoStore(){
     async getCapsule(id){return K.find(k=>k.id===id)||null},async editCapsule(id,d){Object.assign(K.find(k=>k.id===id),{hint:undefined},d)},
     async login(){},async all(k){return(k==='lanterns'?L:K).map(x=>({...x}))},async one(k,id){const x=(k==='lanterns'?L:K).find(x=>x.id===id);return x?{...x}:null},
     async mark(k,id,v){(k==='lanterns'?L:K).find(x=>x.id===id).read=v},
-    async del(k,id){const a=k==='lanterns'?L:K;a.splice(a.findIndex(x=>x.id===id),1)}};
+    async del(k,id){const a=k==='lanterns'?L:K;a.splice(a.findIndex(x=>x.id===id),1);if(k==='lanterns'&&!id.startsWith('s'))sent--}};
 }
 async function fireStore(){
   const B='https://www.gstatic.com/firebasejs/12.0.0/firebase-';
@@ -283,7 +284,10 @@ async function fireStore(){
     async secret(id){const s=await F.getDoc(F.doc(db,'secrets',id));return s.exists()?s.data().text:null},
     async one(k,id){const s=await F.getDoc(F.doc(db,k,id));return s.exists()?row(s):null},
     async mark(k,id,v){await F.updateDoc(F.doc(db,k,id),{read:v})},
-    async del(k,id){const b=F.writeBatch(db);b.delete(F.doc(db,k,id));if(k==='lanterns')b.delete(F.doc(db,'secrets',id));await b.commit()}};
+    async del(k,id){const x=F.doc(db,k,id);if(k!=='lanterns')return F.deleteDoc(x);
+      /* 등불을 지우면 날린 사람의 개수를 1개 돌려줌 */
+      await F.runTransaction(db,async t=>{const l=await t.get(x),o=await t.get(F.doc(db,'owners',id));if(!l.exists())return;
+        t.delete(x);t.delete(F.doc(db,'secrets',id));if(o.exists())t.update(F.doc(db,'quota',o.data().uid),{n:F.increment(-1)})})}};
 }
 const store=DEMO?Promise.resolve(demoStore()):fireStore();
 store.catch(()=>toast('저장소에 연결하지 못했어요. 새로고침해 주세요.'));
@@ -316,13 +320,16 @@ function paint(){
     b.style.cssText=`left:${x}%;top:${y}%;--w:${Math.round((w<600?42:54)+a*(w<600?10:18))}px;--t:${4+t*4}s;--d:${-d*8}s`;
     if(y>42&&x>(w<900?0:20)&&x<(w<900?100:80))b.classList.add('mid');
     if(mine.includes(l.id))b.classList.add('mine');if(l.id===fresh)b.classList.add('up');
-    const sp=el('span');sp.innerHTML=lanSvg(Number(l.hue)%6||0);const rd=hostSky&&l.read;if(rd)b.classList.add('done');sp.append(el('b',ft(l),(rd?'읽음 · ':'')+l.nick));b.append(sp);
+    const sp=el('span');sp.innerHTML=lanSvg(Number(l.hue)%6||0);const rd=hostSky&&l.read,no=hostSky&&!l.ok;if(rd)b.classList.add('done');if(no)b.classList.add('no');sp.append(el('b',ft(l),(no?'비동의 · ':rd?'읽음 · ':'')+l.nick));b.append(sp);
     b.setAttribute('aria-label',l.nick+'님의 등불 보기');b.onclick=()=>showLantern(l);return b}));
 }
 const isMine=l=>mem.get('mineLan',[]).includes(l.id),ownText=l=>mem.get('mineText',{})[l.id];
+/* 두 번 눌러야 실행되는 버튼 */
+function disarm(b){clearTimeout(b.T);delete b.dataset.sure;b.textContent='삭제'}
+const arm=(b,fn)=>{b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 삭제';b.T=setTimeout(()=>disarm(b),4000);return}disarm(b);fn()}};
 const day=t=>new Date(t).toLocaleDateString('ko-KR');
-function showRead(nick,text,meta,stage,hue,x){$('readText').className=$('readNick').className=ft(x);$('readNick').innerHTML=hue==null?'':lanSvg(Number(hue)%6||0);$('readNick').append(nick);$('readText').textContent=text;$('readMeta').textContent=meta;$('read').classList.toggle('stage',!!stage);$('readDone').hidden=!stage;$('readEdit').hidden=true;if(!$('read').open)$('read').showModal()}
-function showLantern(l){if(hostSky&&l.ok)return stage(l);const own=ownText(l);showRead(l.nick+'님의 소원',l.ok?l.text:own?'비공개로 날린 내 소원이에요. 내용은 수정하기를 누르면 보여요.':'이 소원은 하늘만 알고 있어요.',day(l.at)+(l.ok?'':' · 비공개'),false,l.hue,l);if(isMine(l)){$('readEdit').hidden=false;$('readEdit').onclick=()=>{$('read').close();openEdit(l)}}}
+function showRead(nick,text,meta,stage,hue,x){$('readText').className=$('readNick').className=ft(x);$('readNick').innerHTML=hue==null?'':lanSvg(Number(hue)%6||0);$('readNick').append(nick);$('readText').textContent=text;$('readMeta').textContent=meta;$('read').classList.toggle('stage',!!stage);$('readDone').hidden=$('readDel').hidden=!stage;disarm($('readDel'));$('readEdit').hidden=true;if(!$('read').open)$('read').showModal()}
+function showLantern(l){if(hostSky&&(l.ok||admin))return stage(l);const own=ownText(l);showRead(l.nick+'님의 소원',l.ok?l.text:own?'비공개로 날린 내 소원이에요. 내용은 수정하기를 누르면 보여요.':'이 소원은 하늘만 알고 있어요.',day(l.at)+(l.ok?'':' · 비공개'),false,l.hue,l);if(isMine(l)){$('readEdit').hidden=false;$('readEdit').onclick=()=>{$('read').close();openEdit(l)}}}
 async function loadSky(){try{fleet=await(await store).lanterns();paint()}catch{toast('등불을 불러오지 못했어요.')}}
 let rw=innerWidth,rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!==rw){rw=innerWidth;fresh=null;paint()}},200)});
 $('findMine').onclick=async()=>{let a;try{a=await(await store).mine(mem.get('mineLan',[]))}catch(e){console.error(e);return toast('내 등불을 불러오지 못했어요.')}
@@ -343,7 +350,7 @@ $('wish').addEventListener('close',()=>{if(editing){wishMode(null);fill($('wish'
 /* ---------- 화면 전환 ---------- */
 function route(){
   const h=location.hash.slice(1),v=['sky','soil','host'].includes(h)?h:'home';
-  if(v!=='host'&&admin)setMode(false);
+  if(admin&&v!=='host'&&!(v==='sky'&&hostSky))setMode(false);
   if(hostSky&&v!=='sky'){setHostSky(false);loadSky()}
   document.body.dataset.view=v;['home','sky','soil','host'].forEach(i=>$(i).hidden=i!==v);
   $$('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -422,9 +429,9 @@ async function loadHidden(){const a=list.filter(x=>!x.ok&&!hid.has(x.id));if(!ad
   const st=await store,t=await Promise.all(a.map(x=>st.secret(x.id).catch(e=>(console.error(e),null))));if(!admin)return;a.forEach((x,i)=>hid.set(x.id,t[i]||'내용을 불러오지 못했어요.'));rows()}
 const bodyOf=x=>sealed()?null:x.ok?x.text:!admin?null:kind==='lanterns'?hid.get(x.id)||'불러오는 중이에요.':x.text;
 /* 밍쑨이 하늘: 낭독에 동의한 등불. 읽어도 계속 떠 있고, 들어올 때 안 읽은 것부터 자리를 채움 */
-function hostFleet(){const a=list.filter(x=>x.ok);fleet=[...a.filter(x=>!x.read),...a.filter(x=>x.read)];fresh=null;paint()}
-function setHostSky(v){hostSky=v;$('hostBack').hidden=!v;$('findMine').hidden=v;$$('#sky [data-open]').forEach(b=>b.hidden=v)}
-$('skyMode').onclick=()=>{if(!list.some(x=>x.ok))return toast('낭독에 동의한 등불이 아직 없어요.');setHostSky(true);hostFleet();location.hash='sky'};
+function hostFleet(){const a=list.filter(x=>x.ok||admin);fleet=[...a.filter(x=>!x.read),...a.filter(x=>x.read)];fresh=null;paint()}
+function setHostSky(v){hostSky=v;$('skyNote').hidden=!(v&&admin);$('hostBack').hidden=!v;$('findMine').hidden=v;$$('#sky [data-open]').forEach(b=>b.hidden=v)}
+$('skyMode').onclick=()=>{if(!list.some(x=>x.ok||admin))return toast(admin?'등불이 아직 없어요.':'낭독에 동의한 등불이 아직 없어요.');setHostSky(true);hostFleet();location.hash='sky'};
 $('hostBack').onclick=()=>location.hash='host';
 const sealed=()=>kind==='capsules'&&!isOpen();
 async function enterHost(){$('gate').hidden=true;$('desk').hidden=false;await loadHost()}
@@ -437,8 +444,7 @@ function rows(){
     n.append(el('small','',day(x.at)+(x.code?' · '+x.code:'')+(x.ok?'':' · 비동의')+(x.read?' · 읽음':'')));
     if(x.ok&&!sealed()){const r=el('button','','크게 보기');r.onclick=()=>stage(x);const u=el('button','',x.read?'읽음 취소':'읽음 표시');u.onclick=()=>setRead(x,!x.read);t.append(r,u)}
     if(admin&&x.hint){const h=el('button','','이야기 보기');h.onclick=()=>{const o=n.querySelector('.hn');if(o){o.remove();h.textContent='이야기 보기'}else{n.append(el('small','hn','나만 아는 이야기: '+x.hint));h.textContent='이야기 숨기기'}};t.append(h)}
-    const d=el('button','','삭제');d.onclick=async()=>{if(!d.dataset.sure){d.dataset.sure=1;d.textContent='정말 삭제';setTimeout(()=>{delete d.dataset.sure;d.textContent='삭제'},4000);return}
-      try{await(await store).del(kind,x.id);list=list.filter(y=>y!==x);rows();loadSky()}catch{toast('삭제하지 못했어요.')}};t.append(d);a.append(n,p,t);return a}));
+    const d=el('button','','삭제');arm(d,()=>remove(x));t.append(d);a.append(n,p,t);return a}));
   loadHidden();
   if(!vis.length)$('rows').append(el('p','off','조건에 맞는 글이 없어요.'));
 }
@@ -446,9 +452,14 @@ function rows(){
 async function stage(x){
   let f;try{f=await(await store).one(kind,x.id)}catch(e){console.error(e);return toast('글을 확인하지 못해서 띄우지 않았어요. 다시 눌러주세요.')}
   const i=list.findIndex(y=>y.id===x.id);if(!f)list=list.filter(y=>y.id!==x.id);else if(i>=0)list[i]=f;
-  rows();if(hostSky){fleet=f&&f.ok?fleet.map(l=>l.id===x.id?f:l):fleet.filter(l=>l.id!==x.id);paint()}
-  if(!f||!f.ok)return toast(f?'낭독 동의를 취소한 글이라 띄우지 않았어요.':'지워진 글이에요.');
-  x=cur=f;showRead(x.nick+'님',x.text,day(x.at)+(x.read?' · 읽음':''),true,x.hue,x);$('readDone').textContent=x.read?'읽음 취소':'읽음 표시'}
+  rows();if(hostSky){fleet=f&&(f.ok||admin)?fleet.map(l=>l.id===x.id?f:l):fleet.filter(l=>l.id!==x.id);paint()}
+  if(!f||!(f.ok||(admin&&hostSky)))return toast(f?'낭독 동의를 취소한 글이라 띄우지 않았어요.':'지워진 글이에요.');
+  let t=f.text;if(!f.ok){try{t=await(await store).secret(f.id)}catch(e){console.error(e)}if(!admin||!hostSky)return;t=t||'내용을 불러오지 못했어요.'}
+  x=cur=f;showRead(x.nick+'님',t,day(x.at)+(x.ok?'':' · 비동의')+(x.read?' · 읽음':''),true,x.hue,x);$('readDone').hidden=!x.ok;$('readDone').textContent=x.read?'읽음 취소':'읽음 표시'}
+async function remove(x){const k=kind;try{await(await store).del(k,x.id)}catch(e){console.error(e);return toast('삭제하지 못했어요.')}
+  list=list.filter(y=>y.id!==x.id);rows();if($('read').open)$('read').close();if(hostSky){fleet=fleet.filter(l=>l.id!==x.id);paint()}else loadSky();
+  toast(k==='lanterns'?'지웠어요. 쓴 사람은 등불을 1개 다시 날릴 수 있어요.':'지웠어요.')}
+arm($('readDel'),()=>remove(cur));
 async function setRead(x,v){try{await(await store).mark(kind,x.id,v);x.read=v;rows();if(hostSky){fleet=fleet.map(l=>l.id===x.id?x:l);paint()}return true}catch(e){console.error(e);toast('표시를 바꾸지 못했어요.')}}
 $('readDone').onclick=async()=>{if(await setRead(cur,!cur.read))$('read').close()};
 $('draw').onclick=()=>{const a=list.filter(x=>x.ok&&!x.read);if(a.length)stage(a[Math.floor(Math.random()*a.length)])};
