@@ -246,8 +246,8 @@ function demoStore(){
     async editLantern(id,d){Object.assign(L.find(l=>l.id===id),d,{text:d.ok?d.text:undefined})},
     async addCapsule(id,d){if(demoCode)throw CAPFULL;demoCode=d.code;K.unshift({id,...d,at:Date.now()})},
     async getCapsule(id){return K.find(k=>k.id===id)||null},async editCapsule(id,d){Object.assign(K.find(k=>k.id===id),{hint:undefined},d)},
-    async login(){},async all(k){return[...(k==='lanterns'?L:K)]},
-    async mark(k,id){(k==='lanterns'?L:K).find(x=>x.id===id).read=true},
+    async login(){},async all(k){return(k==='lanterns'?L:K).map(x=>({...x}))},async one(k,id){const x=(k==='lanterns'?L:K).find(x=>x.id===id);return x?{...x}:null},
+    async mark(k,id,v){(k==='lanterns'?L:K).find(x=>x.id===id).read=v},
     async del(k,id){const a=k==='lanterns'?L:K;a.splice(a.findIndex(x=>x.id===id),1)}};
 }
 async function fireStore(){
@@ -278,7 +278,8 @@ async function fireStore(){
     async getCapsule(id){const s=await F.getDoc(F.doc(db,'capsules',id));return s.exists()?row(s):null},
     async login(){const[U,a]=await auth();await U.signInWithPopup(a,new U.GoogleAuthProvider())},
     async all(k){return(await F.getDocs(F.query(F.collection(db,k),F.orderBy('at','desc'),F.limit(500)))).docs.map(row)},
-    async mark(k,id){await F.updateDoc(F.doc(db,k,id),{read:true})},
+    async one(k,id){const s=await F.getDoc(F.doc(db,k,id));return s.exists()?row(s):null},
+    async mark(k,id,v){await F.updateDoc(F.doc(db,k,id),{read:v})},
     async del(k,id){const b=F.writeBatch(db);b.delete(F.doc(db,k,id));if(k==='lanterns')b.delete(F.doc(db,'secrets',id));await b.commit()}};
 }
 const store=DEMO?Promise.resolve(demoStore()):fireStore();
@@ -318,13 +319,13 @@ function paint(){
 const isMine=l=>mem.get('mineLan',[]).includes(l.id),ownText=l=>mem.get('mineText',{})[l.id];
 const day=t=>new Date(t).toLocaleDateString('ko-KR');
 function showRead(nick,text,meta,stage,hue,x){$('readText').className=$('readNick').className=ft(x);$('readNick').innerHTML=hue==null?'':lanSvg(Number(hue)%6||0);$('readNick').append(nick);$('readText').textContent=text;$('readMeta').textContent=meta;$('read').classList.toggle('stage',!!stage);$('readDone').hidden=!stage;$('readEdit').hidden=true;if(!$('read').open)$('read').showModal()}
-function showLantern(l){if(hostSky&&l.ok)return stage(l);const own=ownText(l);showRead(l.nick+'님의 소원',l.ok?l.text:own||'이 소원은 하늘만 알고 있어요.',day(l.at)+(l.ok?'':own?' · 나에게만 보여요':' · 비공개'),false,l.hue,l);if(isMine(l)){$('readEdit').hidden=false;$('readEdit').onclick=()=>{$('read').close();openEdit(l)}}}
+function showLantern(l){if(hostSky&&l.ok)return stage(l);const own=ownText(l);showRead(l.nick+'님의 소원',l.ok?l.text:own?'비공개로 날린 내 소원이에요. 내용은 수정하기를 누르면 보여요.':'이 소원은 하늘만 알고 있어요.',day(l.at)+(l.ok?'':' · 비공개'),false,l.hue,l);if(isMine(l)){$('readEdit').hidden=false;$('readEdit').onclick=()=>{$('read').close();openEdit(l)}}}
 async function loadSky(){try{fleet=await(await store).lanterns();paint()}catch{toast('등불을 불러오지 못했어요.')}}
 let rw=innerWidth,rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!==rw){rw=innerWidth;fresh=null;paint()}},200)});
 $('findMine').onclick=async()=>{let a;try{a=await(await store).mine(mem.get('mineLan',[]))}catch(e){console.error(e);return toast('내 등불을 불러오지 못했어요.')}
   if(!a.length)return toast('이 기기에서 날린 등불이 아직 없어요.');
   $('mineRows').replaceChildren(...a.map(l=>{const r=el('article'),t=el('div'),b=el('button','','수정');r.innerHTML=lanSvg(Number(l.hue)%6||0);
-    t.append(el('small',ft(l),l.nick+(l.ok?'':' · 비공개')),el('p',ft(l),l.ok?l.text:ownText(l)||'비공개 소원'));b.setAttribute('aria-label',l.nick+' 등불 수정');b.onclick=()=>{$('mineBox').close();openEdit(l)};r.append(t,b);return r}));
+    t.append(el('small',ft(l),l.nick+(l.ok?'':' · 비공개')),el('p',ft(l),l.ok?l.text:'수정을 누르면 내용이 보여요.'));b.setAttribute('aria-label',l.nick+' 등불 수정');b.onclick=()=>{$('mineBox').close();openEdit(l)};r.append(t,b);return r}));
   $('mineBox').showModal()};
 /* 등불 수정: 새로 쓰던 글(draft)은 건드리지 않고, 닫으면 되돌림 */
 let editing=null,capEdit=null;
@@ -342,7 +343,7 @@ function route(){
   if(hostSky&&v!=='sky'){setHostSky(false);loadSky()}
   document.body.dataset.view=v;['home','sky','soil','host'].forEach(i=>$(i).hidden=i!==v);
   $$('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  $('demo').hidden=!DEMO||v==='host';if(v==='host'&&DEMO)enterHost();
+  $('demo').hidden=!DEMO||v==='host';if(v==='host'){if(DEMO)enterHost();else if(!$('desk').hidden)loadHost()}
 }
 addEventListener('hashchange',route);
 function clock(){
@@ -422,14 +423,21 @@ function rows(){
   $('skyMode').hidden=kind!=='lanterns';$('draw').disabled=sealed()||!list.some(x=>x.ok&&!x.read);
   $('rows').replaceChildren(...vis.map(x=>{const a=el('article',x.read?'done':''),n=el('div','',x.nick),p=el('p',x.ok&&!sealed()?ft(x):'off',!x.ok?'낭독에 동의하지 않은 글이라 가렸어요.':sealed()?'아직 봉인되어 있어요.':x.text),t=el('div','acts');
     n.append(el('small','',day(x.at)+(x.code?' · '+x.code:'')+(x.read?' · 읽음':'')));
-    if(x.ok&&!sealed()){const r=el('button','','크게 보기');r.onclick=()=>stage(x);t.append(r)}
+    if(x.ok&&!sealed()){const r=el('button','','크게 보기');r.onclick=()=>stage(x);const u=el('button','',x.read?'읽음 취소':'읽음 표시');u.onclick=()=>setRead(x,!x.read);t.append(r,u)}
     if(x.hint){const h=el('button','','이야기 보기');h.onclick=()=>{const o=n.querySelector('.hn');if(o){o.remove();h.textContent='이야기 보기'}else{n.append(el('small','hn','나만 아는 이야기: '+x.hint));h.textContent='이야기 숨기기'}};t.append(h)}
     const d=el('button','','삭제');d.onclick=async()=>{if(!d.dataset.sure){d.dataset.sure=1;d.textContent='정말 삭제';setTimeout(()=>{delete d.dataset.sure;d.textContent='삭제'},4000);return}
       try{await(await store).del(kind,x.id);list=list.filter(y=>y!==x);rows();loadSky()}catch{toast('삭제하지 못했어요.')}};t.append(d);a.append(n,p,t);return a}));
   if(!vis.length)$('rows').append(el('p','off','조건에 맞는 글이 없어요.'));
 }
-function stage(x){cur=x;showRead(x.nick+'님',x.text,day(x.at)+(x.read?' · 읽음':''),true,x.hue,x);$('readDone').hidden=!!x.read}
-$('readDone').onclick=async()=>{try{await(await store).mark(kind,cur.id);cur.read=true;rows();if(hostSky)paint();$('read').close()}catch{toast('표시하지 못했어요.')}};
+/* 크게 띄우기 직전에 다시 확인: 그사이 동의를 취소했거나 지운 글은 절대 띄우지 않음 */
+async function stage(x){
+  let f;try{f=await(await store).one(kind,x.id)}catch(e){console.error(e);return toast('글을 확인하지 못해서 띄우지 않았어요. 다시 눌러주세요.')}
+  const i=list.findIndex(y=>y.id===x.id);if(!f)list=list.filter(y=>y.id!==x.id);else if(i>=0)list[i]=f;
+  rows();if(hostSky){fleet=f&&f.ok?fleet.map(l=>l.id===x.id?f:l):fleet.filter(l=>l.id!==x.id);paint()}
+  if(!f||!f.ok)return toast(f?'낭독 동의를 취소한 글이라 띄우지 않았어요.':'지워진 글이에요.');
+  x=cur=f;showRead(x.nick+'님',x.text,day(x.at)+(x.read?' · 읽음':''),true,x.hue,x);$('readDone').textContent=x.read?'읽음 취소':'읽음 표시'}
+async function setRead(x,v){try{await(await store).mark(kind,x.id,v);x.read=v;rows();if(hostSky){fleet=fleet.map(l=>l.id===x.id?x:l);paint()}return true}catch(e){console.error(e);toast('표시를 바꾸지 못했어요.')}}
+$('readDone').onclick=async()=>{if(await setRead(cur,!cur.read))$('read').close()};
 $('draw').onclick=()=>{const a=list.filter(x=>x.ok&&!x.read);if(a.length)stage(a[Math.floor(Math.random()*a.length)])};
 $$('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;list=[];$$('[data-kind]').forEach(c=>c.setAttribute('aria-pressed',c===b));loadHost()});
 ['q','onlyOk','onlyNew'].forEach(i=>$(i).addEventListener('input',rows));$('reload').onclick=loadHost;
