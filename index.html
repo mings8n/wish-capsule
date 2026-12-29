@@ -2,7 +2,7 @@
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>소원 등불과 타임캡슐</title>
+<title>밍식이의 소원 등불과 타임캡슐</title>
 <meta name="claude:search" content="방송 시청자가 소원을 적어 등불로 날리거나, 내년에 열어볼 타임캡슐을 땅에 묻는 한국어 사이트. 얼굴이 있는 귀여운 등불과 캡슐, 달, 토끼, 두더지가 나오는 파스텔 하늘과 땅속 그림 화면이며, 낭독용 화면이 있다. Sky lantern wishes and time capsule page for a livestream audience.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <link rel="preload" href="font-cherry.ttf" as="font" type="font/ttf" crossorigin>
@@ -127,7 +127,7 @@ nav a{color:var(--cream);text-decoration:none;padding:0 18px;line-height:44px;bo
 
 <main>
 <section class="view" id="home">
-<div><h1>소원 등불과 타임캡슐</h1><p>지금 바라는 소원은 하늘로 띄우고, 내년의 나에게 할 말은 땅에 묻어두세요.</p><button class="main" data-open="wish">등불 날리기</button></div>
+<div><h1>밍식이의 소원 등불과 타임캡슐</h1><p>밍식이들의 소원은 하늘로 띄우고, 내년의 나에게 할 말은 땅에 묻어두세요.</p><button class="main" data-open="wish">등불 날리기</button></div>
 <div><svg class="cap" viewBox="0 0 200 90" aria-hidden="true"><use href="#cap"/></svg><button class="main mint" data-open="bury">타임캡슐 묻기</button><p><span class="when"></span>에 열려요</p></div>
 </section>
 <section class="view" id="sky" hidden><h2 class="sr" style="position:absolute;clip-path:inset(50%)">등불 하늘</h2>
@@ -179,7 +179,7 @@ textarea{min-height:140px;resize:vertical;display:block}input:disabled{backgroun
 .code{font-size:clamp(28px,9vw,42px);line-height:1.2;text-align:center;background:#d9f5ea;border-radius:14px;padding:16px 8px;letter-spacing:.06em}
 </style>
 <dialog id="wish" aria-labelledby="t1"><form>
-<h2 id="t1"><svg class="h0" viewBox="0 0 80 100" aria-hidden="true"><use href="#lantern"/></svg><span id="wTitle">소원을 적어주세요</span></h2>
+<h2 id="t1"><svg class="h0" viewBox="0 0 80 100" aria-hidden="true"><use href="#lantern"/></svg><span id="wTitle">밍식이의 소원은?</span></h2>
 <p class="hint" id="left" role="status"></p>
 <div class="nk"><label class="f" for="wNick">닉네임<input id="wNick" name="nick" maxlength="12" autocomplete="off"></label><label class="ck"><input type="checkbox" id="wAnon" name="anon">익명으로</label></div>
 <div><label class="f" for="wText">소원<textarea id="wText" name="text" maxlength="1200"></textarea></label><p class="cnt" aria-live="off"></p></div>
@@ -190,7 +190,7 @@ textarea{min-height:140px;resize:vertical;display:block}input:disabled{backgroun
 <p class="err" role="alert"></p><div class="act"><button type="button" data-close>닫기</button><button class="main" id="wSend">날려 보내기</button></div></form></dialog>
 
 <dialog id="bury" class="cp" aria-labelledby="t2"><form>
-<h2 id="t2"><svg viewBox="0 0 200 90" aria-hidden="true"><use href="#cap"/></svg><span id="bTitle">내년의 나에게</span></h2>
+<h2 id="t2"><svg viewBox="0 0 200 90" aria-hidden="true"><use href="#cap"/></svg><span id="bTitle">내년의 밍식이에게</span></h2>
 <div class="nk"><label class="f" for="bNick">닉네임<input id="bNick" name="nick" maxlength="12" autocomplete="off"></label><label class="ck"><input type="checkbox" id="bAnon" name="anon">익명으로</label></div>
 <div><label class="f" for="bText">담을 내용<textarea id="bText" name="text" maxlength="2000"></textarea></label><p class="cnt"></p></div>
 <fieldset class="fonts"><legend>글씨체</legend></fieldset>
@@ -339,9 +339,9 @@ $('findMine').onclick=async()=>{let a;try{a=await(await store).mine(mem.get('min
   $('mineBox').showModal()};
 /* 등불 수정: 새로 쓰던 글(draft)은 건드리지 않고, 닫으면 되돌림 */
 let editing=null,capEdit=null;
-function buryMode(id){capEdit=id;$('bTitle').textContent=id?'캡슐 수정하기':'내년의 나에게';$('bSend').textContent=id?'수정 저장':'땅에 묻기';$('passBox').hidden=$('passHint').hidden=!!id}
+function buryMode(id){capEdit=id;$('bTitle').textContent=id?'캡슐 수정하기':'내년의 밍식이에게';$('bSend').textContent=id?'수정 저장':'땅에 묻기';$('passBox').hidden=$('passHint').hidden=!!id}
 $('bury').addEventListener('close',()=>{if(capEdit){buryMode(null);fill($('bury').querySelector('form'),draft.get().bury)}});
-function wishMode(l){editing=l;$('wTitle').textContent=l?'등불 수정하기':'소원을 적어주세요';$('wSend').textContent=l?'수정 저장':'날려 보내기'}
+function wishMode(l){editing=l;$('wTitle').textContent=l?'등불 수정하기':'밍식이의 소원은?';$('wSend').textContent=l?'수정 저장':'날려 보내기'}
 function fill(f,d){f.reset();if(d){f.nick.value=d.nick;f.text.value=d.text;f.anon.checked=d.anon;f.ok.checked=d.ok;f.font.value=String(d.font||0);if(d.hint)f.hint.value=d.hint;if(d.hue!=null)f.hue.value=String(d.hue)}sync(f)}
 function openEdit(l){const f=$('wish').querySelector('form'),an=l.nick==='익명';wishMode(l);fill(f,{nick:an?'':l.nick,anon:an,ok:l.ok,text:(l.ok?l.text:ownText(l))||'',hue:l.hue,font:l.font});
   f.querySelector('.err').textContent='';$('left').textContent='고쳐도 남은 등불 개수는 줄지 않아요.';f.querySelector('.main').disabled=false;$('wish').showModal()}
@@ -361,7 +361,7 @@ function clock(){
   $$('.when').forEach(e=>e.textContent=when);const o=isOpen();document.body.classList.toggle('open',o);const k=t=>Math.floor((+t+324e5)/864e5);
   $('ddTitle').textContent=o?'캡슐이 열렸어요':'캡슐이 열리기까지';$('dday').textContent=o?'개봉':'D-'+Math.max(1,k(OPEN)-k(now()));
   const ed=canEdit(),c=myCode();
-  $('ddNote').textContent=o?'보관번호와 비밀번호로 내 캡슐을 꺼내보세요.':ed?`${sealDay} 밤 12시까지 묻고 고칠 수 있어요. 그 뒤에는 봉인되어 ${when}에 열려요.`:`캡슐이 모두 봉인됐어요. ${when}에 다시 만나요.`;
+  $('ddNote').textContent=o?'보관번호와 비밀번호로 내 캡슐을 꺼내보세요.':ed?`${sealDay} 밤 12시까지 묻고 고칠 수 있어요. 그 뒤에는 봉인되어 ${when}에 열려요.`:`캡슐이 모두 봉인됐어요. ${when}에 다시 만나요, 밍식이들!`;
   $$('[data-open=bury]').forEach(b=>{b.disabled=!ed&&!c;b.textContent=c?'내 보관번호 보기':ed?'타임캡슐 묻기':'묻기 마감'});
   $('digBtn').textContent=ed?'내 캡슐 수정하기':'내 캡슐 열기';
 }
@@ -403,7 +403,7 @@ onSend('wish',async f=>{const d={...check(f),hue:+f.hue.value};
   const id=await(await store).addLantern(d);
   mem.set('mineLan',[id,...mem.get('mineLan',[])].slice(0,50));keepText(id,d);
   clear('wish',f);$('wish').close();location.hash='sky';fresh=id;
-  fleet=[{id,nick:d.nick,ok:d.ok,hue:d.hue,font:d.font,text:d.ok?d.text:undefined,at:Date.now()},...fleet.filter(l=>l.id!==id)];paint();toast('등불이 하늘로 올라가고 있어요.')});
+  fleet=[{id,nick:d.nick,ok:d.ok,hue:d.hue,font:d.font,text:d.ok?d.text:undefined,at:Date.now()},...fleet.filter(l=>l.id!==id)];paint();toast('밍식이의 등불이 하늘로 올라가고 있어요.')});
 onSend('bury',async f=>{const d=check(f),p=f.pass.value;if(!canEdit())throw[`${sealDay} 밤 12시에 마감돼서 더 묻거나 고칠 수 없어요.`];
   if(capEdit){const h=f.hint.value.trim();await(await store).editCapsule(capEdit,{...d,...(h?{hint:h}:{})});$('bury').close();return toast('캡슐을 고쳤어요.')}
   if(p.length<4)throw['비밀번호를 4자 이상 적어주세요.',f.pass];
