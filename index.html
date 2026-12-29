@@ -3,23 +3,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>소원 등불과 타임캡슐</title>
-<meta name="claude:search" content="방송 시청자가 소원을 적어 등불로 날리거나, 내년에 열어볼 타임캡슐을 땅에 묻는 한국어 사이트. 얼굴이 있는 귀여운 등불과 캡슐, 달, 토끼, 두더지가 나오는 파스텔 하늘과 땅속 그림 화면이며, 진행자용 낭독 화면이 있다. Sky lantern wishes and time capsule page for a livestream audience.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
+<meta name="claude:search" content="방송 시청자가 소원을 적어 등불로 날리거나, 내년에 열어볼 타임캡슐을 땅에 묻는 한국어 사이트. 얼굴이 있는 귀여운 등불과 캡슐, 달, 토끼, 두더지가 나오는 파스텔 하늘과 땅속 그림 화면이며, 낭독용 화면이 있다. Sky lantern wishes and time capsule page for a livestream audience.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="preload" href="font-cherry.ttf" as="font" type="font/ttf" crossorigin>
 <style>
+/* 사이트 글씨는 --site 한 줄만 바꾸면 됨. 시청자가 고르는 글씨는 .ft0~.ft3 (번호는 저장되므로 순서를 바꾸지 말 것) */
+@font-face{font-family:Cherry;src:url(font-cherry.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Corncorn;src:url(font-corncorn.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Yuntaeng;src:url(font-yuntaeng.woff2) format("woff2");font-display:swap;size-adjust:120%}
+@font-face{font-family:Dazel;src:url(font-dazel.woff2) format("woff2");font-display:swap}
+:root{--site:Cherry}
+.ft0{font-family:Cherry,Jua,sans-serif!important}.ft1{font-family:Corncorn,Jua,sans-serif!important;-webkit-text-stroke-width:.45px}.ft2{font-family:Yuntaeng,Jua,sans-serif!important;-webkit-text-stroke-width:.45px}.ft3{font-family:Dazel,Jua,sans-serif!important}
 /* 파스텔 하늘 위, 코코아색 땅속 아래. 낮/밤 테마와 무관하게 한 장면으로 고정 */
 :root,:root[data-theme]{color-scheme:light;--cream:#fff8ea;--ink:#4b2a3a;--coral:#ff9f94;--mint:#a8ecd2;--paper:#fffaf0}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;overflow:hidden;background:#35609a;color:var(--cream);font:16px/1.6 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-h1,h2,.big{font-family:Jua,"Gowun Dodum","Apple SD Gothic Neo",sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
-h1{font-size:clamp(35px,7vw,60px);color:var(--ink)}h2{font-size:28px}p{margin:0}
+body{margin:0;overflow:hidden;background:#35609a;color:var(--cream);font:400 20px/1.5 var(--site),Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-synthesis:none;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,.big{font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(35px,7vw,60px);color:var(--ink)}h2{font-size:30px}p{margin:0}
 button,input,textarea{font:inherit;color:inherit}
 button{min-height:44px;border:0;border-radius:999px;padding:8px 20px;cursor:pointer;background:#ffffff26;color:inherit}
-button.main{background:var(--coral);color:#5a1a1c;font-family:Jua,"Gowun Dodum",sans-serif;padding:11px 28px 13px;font-size:20px;box-shadow:0 5px 0 #d96a68}
+button.main{background:var(--coral);color:#5a1a1c;padding:11px 28px 13px;font-size:22px;box-shadow:0 5px 0 #d96a68}
 button.mint{background:var(--mint);color:#14463a;box-shadow:0 5px 0 #57b795}
 button.main:active{transform:translateY(4px);box-shadow:0 1px 0 #0003}
 button:disabled{opacity:.55;cursor:default}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}dialog :focus-visible,#host :focus-visible{outline-color:#b5402a}
+::-webkit-scrollbar{width:16px;height:16px}::-webkit-scrollbar-button{display:none}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-track{margin:22px 0}textarea::-webkit-scrollbar-track{margin:6px 0}
+::-webkit-scrollbar-thumb{background:var(--bar,#ffb3be) content-box;border:4px solid transparent;border-radius:99px;min-height:44px}::-webkit-scrollbar-thumb:hover{background-color:var(--coral)}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--bar,#ffb3be) transparent}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -37,12 +49,12 @@ button:disabled{opacity:.55;cursor:default}
 .lan{position:absolute;padding:0;border-radius:12px;background:none;width:var(--w);min-height:0;transform:translate(-50%,-50%);color:var(--ink);transition:opacity .6s}
 .lan>span{display:block;animation:bob var(--t) ease-in-out var(--d) infinite alternate}
 .lan{pointer-events:none}.lan>span{pointer-events:auto}.lan svg{pointer-events:none;display:block;width:100%;height:auto;overflow:visible}
-.lan b{display:block;font-weight:400;font-size:13px;line-height:1.5;white-space:nowrap;width:max-content;max-width:112px;overflow:hidden;text-overflow:ellipsis;margin:3px 0 0 50%;translate:-50%;background:#fffaf0e6;border-radius:10px;padding:0 9px}
+.lan b{display:block;font-weight:400;font-size:15px;line-height:1.45;white-space:nowrap;width:max-content;max-width:120px;overflow:hidden;text-overflow:ellipsis;margin:3px 0 0 50%;translate:-50%;background:#fffaf0e6;border-radius:10px;padding:0 9px}
 .lan.up{animation:up 6s cubic-bezier(.2,.6,.3,1) both}
 .lan.mine b{background:var(--coral);color:#5a1a1c}
 [data-view=home] .lan.mid,[data-view=soil] .lan{opacity:0}[data-view=home] .lan.mid>span,[data-view=soil] .lan>span{pointer-events:none}
 .lan.done b{background:var(--mint)}#readNick svg:not([hidden]){width:44px;height:55px}
-.h0{color:#ffa97d}.h1{color:#ffd873}.h2{color:#ff9fb4}.h3{color:#93e3cd}
+.h0{color:#ffa97d}.h1{color:#ffd873}.h2{color:#ff9fb4}.h3{color:#93e3cd}.h4{color:#c9adff}.h5{color:#8fc4ff}
 @keyframes bob{from{transform:translate(-5px,9px) rotate(-1.5deg)}to{transform:translate(6px,-11px) rotate(1.5deg)}}
 @keyframes up{from{top:104%;opacity:.2}}
 body.open{--nap:0;--wake:1}
@@ -105,10 +117,10 @@ nav a{color:var(--cream);text-decoration:none;padding:0 18px;line-height:44px;bo
 .dock button:not(.main){background:#2f4f82f0}
 #soil{text-align:center;display:grid;align-content:center;justify-items:center;gap:12px;padding-bottom:110px;overflow:auto}
 #soil .big{font-size:clamp(64px,17vw,150px);line-height:1;color:var(--mint)}#soil .cap{width:min(290px,60vw);height:auto;margin-top:12px}#soil p{max-width:32em}
-#demo{position:fixed;z-index:4;left:12px;bottom:max(84px,14vh);background:var(--cream);color:var(--ink);border-radius:14px;padding:10px 14px;font-size:14px;width:200px}
-#demo button{background:var(--ink);color:var(--cream);font-size:14px;width:100%;margin-top:6px;padding:4px 10px}
+#demo{position:fixed;z-index:4;left:12px;bottom:max(84px,14vh);background:var(--cream);color:var(--ink);border-radius:14px;padding:10px 14px;font-size:16px;line-height:1.35;width:210px}
+#demo button{background:var(--ink);color:var(--cream);font-size:16px;width:100%;margin-top:6px;padding:4px 10px}
 #toast{position:fixed;z-index:9;top:76px;left:50%;translate:-50%;background:var(--cream);color:var(--ink);border-radius:14px;padding:12px 20px;width:max-content;max-width:calc(100vw - 32px)}
-@media(max-width:600px){nav a{padding:0 13px}#demo{left:12px;right:12px;bottom:96px;width:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}[data-view=home] #demo{bottom:12px}#demo p{flex:1 1 100%}#demo button{width:auto;flex:1;margin:0}#home>div:last-child{padding-bottom:150px;gap:8px}#home .cap{width:100px}#soil{padding-bottom:240px}#sky .dock,#soil .dock{padding-inline:12px}}
+@media(max-width:600px){nav a{padding:0 11px;font-size:18px}.dock button{font-size:17px;padding-inline:13px}.dock button.main{font-size:19px;padding-inline:17px}.dock{flex-wrap:nowrap}.dock button{white-space:nowrap}#demo{left:12px;right:12px;bottom:96px;width:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}[data-view=home] #demo{bottom:12px}#demo p{flex:1 1 100%}#demo button{width:auto;flex:1;margin:0}#home>div:last-child{padding-bottom:150px;gap:8px}#home .cap{width:100px}#soil{padding-bottom:240px}#sky .dock,#soil .dock{padding-inline:12px}}
 </style>
 <nav aria-label="화면 이동"><a href="#home">처음</a><a href="#sky">등불 하늘</a><a href="#soil">타임캡슐</a></nav>
 
@@ -118,10 +130,10 @@ nav a{color:var(--cream);text-decoration:none;padding:0 18px;line-height:44px;bo
 <div><svg class="cap" viewBox="0 0 200 90" aria-hidden="true"><use href="#cap"/></svg><button class="main mint" data-open="bury">타임캡슐 묻기</button><p><span class="when"></span>에 열려요</p></div>
 </section>
 <section class="view" id="sky" hidden><h2 class="sr" style="position:absolute;clip-path:inset(50%)">등불 하늘</h2>
-<div class="dock"><button class="main" data-open="wish">등불 날리기</button><button id="findMine">내 등불 찾기</button><button id="hostBack" hidden>진행자 화면으로</button></div></section>
+<div class="dock"><button class="main" data-open="wish">등불 날리기</button><button id="findMine">내 등불 찾기</button><button id="hostBack" hidden>밍쑨이 화면으로</button></div></section>
 <section class="view" id="soil" hidden>
 <h2 id="ddTitle">캡슐이 열리기까지</h2><div class="big" id="dday"></div><p id="ddNote"></p><svg class="cap" id="bigCap" viewBox="0 0 200 90" aria-hidden="true"><use href="#cap"/></svg>
-<div class="dock"><button class="main mint" id="buryBtn" data-open="bury">타임캡슐 묻기</button><button data-open="dig">내 캡슐 열기</button></div></section>
+<div class="dock"><button class="main mint" id="buryBtn" data-open="bury">타임캡슐 묻기</button><button data-open="dig" id="digBtn">내 캡슐 열기</button></div></section>
 
 <style>
 #host{position:fixed;inset:0;z-index:2;background:var(--paper);color:var(--ink);overflow:auto;padding:80px max(16px,4vw) 60px}
@@ -129,98 +141,111 @@ nav a{color:var(--cream);text-decoration:none;padding:0 18px;line-height:44px;bo
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-block:16px}
 .bar input[type=search]{flex:1 1 180px}
 #rows article{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:6px 18px;padding:16px 0;border-top:1px solid #33211f33;align-items:start}
-#rows article.done{opacity:.55}#rows small{display:block;font-size:13px;color:#7a5b52}#rows p{white-space:pre-wrap}#rows .off{color:#7a5b52}
+#rows article.done{opacity:.55}#rows small{display:block;font-size:16px;color:#7a5b52}#rows p{white-space:pre-wrap}#rows .off{color:#7a5b52}
 #rows div.acts{display:flex;flex-wrap:wrap;gap:6px}
 @media(max-width:700px){#rows article{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="host" hidden><div>
-<h2>진행자 화면</h2>
-<div id="gate"><p style="margin-block:12px">등록된 진행자 계정으로 로그인해야 볼 수 있어요.</p><button class="main" id="login">구글로 로그인</button></div>
+<h2>밍쑨이 화면</h2>
+<div id="gate"><p style="margin-block:12px">밍쑨이 계정으로 로그인해야 볼 수 있어요.</p><button class="main" id="login">구글로 로그인</button></div>
 <div id="desk" hidden>
 <div class="bar"><button data-kind="lanterns" aria-pressed="true">등불</button><button data-kind="capsules" aria-pressed="false">타임캡슐</button><button class="main" id="draw">무작위로 하나 읽기</button><button id="skyMode">하늘에서 골라 읽기</button><button id="reload">새로고침</button></div>
-<div class="bar"><input type="search" id="q" aria-label="닉네임, 내용, 보관번호, 힌트 검색" placeholder="닉네임, 내용, 보관번호, 힌트 검색"><label class="ck"><input type="checkbox" id="onlyOk" checked>낭독 동의한 글만</label><label class="ck"><input type="checkbox" id="onlyNew">안 읽은 글만</label></div>
+<div class="bar"><input type="search" id="q" aria-label="닉네임, 내용, 보관번호, 이야기 검색" placeholder="닉네임, 내용, 보관번호, 이야기 검색"><label class="ck"><input type="checkbox" id="onlyOk" checked>낭독 동의한 글만</label><label class="ck"><input type="checkbox" id="onlyNew">안 읽은 글만</label></div>
 <p id="tally"></p><div id="rows"></div></div>
 </div></section>
 </main>
 
 <style>
-dialog{border:6px solid #ffc9d1;padding:0;background:var(--paper);color:var(--ink);width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border-radius:36px;box-shadow:0 20px 50px #2b1a3a66}
-dialog.cp{border-color:#a8ecd2}dialog::backdrop{background:#2f3f6bb3}
-dialog>form,dialog>div{padding:28px 26px 24px;display:grid;gap:14px}
+dialog{border:6px solid #ffc9d1;padding:0;background:var(--paper);color:var(--ink);width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:hidden;--bar:#ffb3be;border-radius:36px;box-shadow:0 20px 50px #2b1a3a66}
+dialog.cp{border-color:#a8ecd2;--bar:#86d9bb}dialog[open]{display:flex}dialog::backdrop{background:#2f3f6bb3}
+dialog>form,dialog>div{flex:1;overflow:auto;overscroll-behavior:contain;padding:28px 26px 24px;display:grid;gap:14px}
 dialog h2{font-size:27px;display:flex;align-items:center;gap:12px}dialog h2 svg{flex:none;width:44px;height:55px;overflow:visible}dialog.cp h2 svg{width:84px;height:38px}
 label.f{display:grid;gap:4px}
-input:not([type=checkbox]):not([type=radio]),textarea{width:100%;border:2px solid #a87f86;border-radius:16px;background:#fff;color:var(--ink);padding:10px 12px;font-size:16px;min-height:46px}
+input:not([type=checkbox]):not([type=radio]),textarea{width:100%;border:2px solid #a87f86;border-radius:16px;background:#fff;color:var(--ink);padding:10px 12px;font-size:20px;min-height:46px}
 textarea{min-height:140px;resize:vertical;display:block}input:disabled{background:#eee2d0!important;color:#7a5b52}
 .ck{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.ck input{width:22px;height:22px;accent-color:#b5402a;flex:none;margin:0}
 .nk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}
-.hint{font-size:14px;color:#6f5148}.cnt{text-align:right;font-size:14px;color:#6f5148}.cnt.over{color:#b3261e;font-weight:700}.err{color:#b3261e}.err:empty{display:none}
+.hint{font-size:16px;line-height:1.4;color:#6f5148}.cnt{text-align:right;font-size:16px;color:#6f5148}.cnt.over{color:#b3261e}.err{color:#b3261e}.err:empty{display:none}
 .act{display:flex;flex-wrap:wrap;gap:8px}.act button{flex:1;background:#33211f17}.act button.main{flex:2;background:var(--coral)}.act button.mint{background:var(--mint)}
+.fonts{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}.fonts legend{padding:0;margin-bottom:4px}.fonts label{cursor:pointer}.fonts input{position:absolute;opacity:0}.fonts span{display:block;line-height:1.3;padding:9px 14px;border:2px solid #d9b9bd;border-radius:99px;background:#fff}.fonts :checked+span{background:var(--ink);border-color:var(--ink);color:var(--cream)}.fonts :focus-visible+span{outline:3px solid #b5402a;outline-offset:2px}
 .hues{display:flex;gap:6px;border:0;padding:0;margin:0}.hues legend{padding:0}.hues label{cursor:pointer;padding:6px;border-radius:12px}.hues label:has(:checked){background:#33211f;}.hues label:has(:focus-visible){outline:3px solid #b5402a}.hues input{position:absolute;opacity:0}.hues svg{width:36px;height:45px;display:block;filter:saturate(1.300) brightness(.93)}
-#readText{white-space:pre-wrap;font-size:19px;line-height:1.75}#read.stage{width:min(860px,calc(100vw - 24px))}#read.stage #readText{font-size:clamp(22px,3.6vw,34px);line-height:1.6}
-.code{font:700 clamp(26px,8.5vw,38px)/1.2 ui-monospace,Menlo,monospace;text-align:center;background:#d9f5ea;border-radius:14px;padding:16px 8px;letter-spacing:.06em}
+#mineRows{display:grid}#mineRows article{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:2px dashed #ffc9d1}#mineRows svg{width:40px;height:50px;overflow:visible}#mineRows p{white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#mineRows small{font-size:16px;color:#6f5148}#mineRows button{background:var(--coral);color:#5a1a1c}
+#readText{white-space:pre-wrap;font-size:22px;line-height:1.75}#read.stage{width:min(860px,calc(100vw - 24px))}#read.stage #readText{font-size:clamp(22px,3.6vw,34px);line-height:1.6}
+#slip .act button.main{flex:1 1 100%;margin-bottom:5px}
+.code,#dCode{font-family:Jua,sans-serif}
+.code{font-size:clamp(28px,9vw,42px);line-height:1.2;text-align:center;background:#d9f5ea;border-radius:14px;padding:16px 8px;letter-spacing:.06em}
 </style>
 <dialog id="wish" aria-labelledby="t1"><form>
-<h2 id="t1"><svg class="h0" viewBox="0 0 80 100" aria-hidden="true"><use href="#lantern"/></svg>소원을 적어주세요</h2>
+<h2 id="t1"><svg class="h0" viewBox="0 0 80 100" aria-hidden="true"><use href="#lantern"/></svg><span id="wTitle">소원을 적어주세요</span></h2>
 <p class="hint" id="left" role="status"></p>
 <div class="nk"><label class="f" for="wNick">닉네임<input id="wNick" name="nick" maxlength="12" autocomplete="off"></label><label class="ck"><input type="checkbox" id="wAnon" name="anon">익명으로</label></div>
 <div><label class="f" for="wText">소원<textarea id="wText" name="text" maxlength="1200"></textarea></label><p class="cnt" aria-live="off"></p></div>
+<fieldset class="fonts"><legend>글씨체</legend></fieldset>
 <fieldset class="hues"><legend>등불 색</legend></fieldset>
 <label class="ck"><input type="checkbox" id="wOk" name="ok">방송에서 읽어도 괜찮아요</label>
-<p class="hint">체크하면 소원이 하늘에도 공개돼요. 체크하지 않으면 닉네임만 보이고 소원은 가려져요. 가려진 소원도 사이트 운영자는 관리용으로 볼 수 있어요.</p>
-<p class="err" role="alert"></p><div class="act"><button type="button" data-close>닫기</button><button class="main">날려 보내기</button></div></form></dialog>
+<p class="hint">체크하면 소원이 하늘에도 공개돼요. 체크하지 않으면 닉네임만 보이고 소원은 가려져요. 가려진 소원도 밍쑨이는 볼 수 있어요.</p>
+<p class="err" role="alert"></p><div class="act"><button type="button" data-close>닫기</button><button class="main" id="wSend">날려 보내기</button></div></form></dialog>
 
 <dialog id="bury" class="cp" aria-labelledby="t2"><form>
-<h2 id="t2"><svg viewBox="0 0 200 90" aria-hidden="true"><use href="#cap"/></svg>내년의 나에게</h2>
+<h2 id="t2"><svg viewBox="0 0 200 90" aria-hidden="true"><use href="#cap"/></svg><span id="bTitle">내년의 나에게</span></h2>
 <div class="nk"><label class="f" for="bNick">닉네임<input id="bNick" name="nick" maxlength="12" autocomplete="off"></label><label class="ck"><input type="checkbox" id="bAnon" name="anon">익명으로</label></div>
-<div><label class="f" for="bText">담을 내용<textarea id="bText" name="text" maxlength="1200"></textarea></label><p class="cnt"></p></div>
-<label class="f" for="bHint">본인 확인용 힌트 (선택)<input id="bHint" name="hint" maxlength="40" autocomplete="off" placeholder="예: 우리집 강아지 이름은 보리"><span class="hint">보관번호나 비밀번호를 잃어버렸을 때 진행자가 본인인지 확인하는 데만 써요. 방송에서 읽지 않아요. 비밀번호는 적지 마세요.</span></label>
-<label class="f" for="bPass">비밀번호<input id="bPass" name="pass" type="password" minlength="4" maxlength="40" autocomplete="new-password"></label>
-<p class="hint">4자 이상. 묻고 나면 나오는 보관번호와 함께 있어야 열 수 있어요. 다른 곳에서 쓰는 비밀번호는 쓰지 마세요.</p>
+<div><label class="f" for="bText">담을 내용<textarea id="bText" name="text" maxlength="2000"></textarea></label><p class="cnt"></p></div>
+<fieldset class="fonts"><legend>글씨체</legend></fieldset>
+<label class="f" for="bHint">나만 아는 이야기 (선택)<input id="bHint" name="hint" maxlength="40" autocomplete="off" placeholder="예: 우리집 강아지 이름은 보리"><span class="hint">보관번호를 잃어버리면 밍쑨이한테 문의하세요! 본인인지 확인하고 찾아줄게요.</span></label>
+<label class="f" id="passBox" for="bPass">비밀번호<input id="bPass" name="pass" type="password" minlength="4" maxlength="40" autocomplete="new-password"></label>
+<p class="hint" id="passHint">4자 이상. 캡슐을 열 때 필요하니 꼭 기억하세요.</p>
 <label class="ck"><input type="checkbox" id="bOk" name="ok">열리는 날 방송에서 읽어도 괜찮아요</label>
-<p class="hint">체크하지 않으면 방송용 화면에서 가려져요. 사이트 운영자는 관리용으로 볼 수 있어요.</p>
-<p class="err" role="alert"></p><div class="act"><button type="button" data-close>닫기</button><button class="main mint">땅에 묻기</button></div></form></dialog>
+<p class="hint">체크하지 않으면 방송용 화면에서 가려져요. 밍쑨이는 볼 수 있어요.</p>
+<p class="err" role="alert"></p><div class="act"><button type="button" data-close>닫기</button><button class="main mint" id="bSend">땅에 묻기</button></div></form></dialog>
 
 <dialog id="dig" class="cp" aria-labelledby="t3"><form>
-<h2 id="t3"><svg viewBox="0 0 200 90" aria-hidden="true"><use href="#cap"/></svg>내 캡슐 열기</h2><p id="digNote"></p>
+<h2 id="t3"><svg viewBox="0 0 200 90" aria-hidden="true"><use href="#cap"/></svg><span id="digTitle">내 캡슐 열기</span></h2><p id="digNote"></p>
 <label class="f" for="dCode">보관번호<input id="dCode" name="code" autocomplete="off" autocapitalize="characters" placeholder="ABCD-EFGH"></label>
 <label class="f" for="dPass">비밀번호<input id="dPass" name="pass" type="password" autocomplete="off"></label>
-<p class="err" role="alert"></p><div class="act"><button type="button" data-close>닫기</button><button class="main mint">열어보기</button></div></form></dialog>
+<p class="err" role="alert"></p><div class="act"><button type="button" data-close>닫기</button><button class="main mint" id="digSend">열어보기</button></div></form></dialog>
 
 <dialog id="slip" class="cp" aria-labelledby="t4"><div>
-<h2 id="t4"><svg viewBox="0 0 200 90" aria-hidden="true"><use href="#cap"/></svg>캡슐을 묻었어요</h2><p>이 보관번호와 비밀번호가 둘 다 있어야 <span class="when"></span>에 열 수 있어요. 화면을 캡처하거나 복사해서 보관하세요.</p>
+<h2 id="t4"><svg viewBox="0 0 200 90" aria-hidden="true"><use href="#cap"/></svg><span id="slipTitle">캡슐을 묻었어요</span></h2><p>이 보관번호와 비밀번호가 둘 다 있어야 <span class="when"></span>에 열 수 있어요. 화면을 캡처하거나 복사해서 보관하세요.</p>
 <div class="code" id="slipCode"></div><p class="hint" id="slipNote" role="status"></p>
-<div class="act"><button id="copy" class="main mint">보관번호 복사</button><button data-close>닫기</button></div></div></dialog>
+<div class="act"><button id="copy" class="main mint">보관번호 복사</button><button id="slipEdit">수정하기</button><button data-close>닫기</button></div></div></dialog>
 
-<dialog id="read" aria-labelledby="readNick"><div><h2 id="readNick"></h2><p id="readText"></p><p class="hint" id="readMeta"></p><div class="act"><button id="readDone" hidden>읽음 표시</button><button data-close>닫기</button></div></div></dialog>
+<dialog id="mineBox" aria-labelledby="t5"><div><h2 id="t5"><svg class="h0" viewBox="0 0 80 100" aria-hidden="true"><use href="#lantern"/></svg>내 등불</h2><p class="hint">이 기기에서 날린 등불이에요.</p><div id="mineRows"></div><div class="act"><button data-close>닫기</button></div></div></dialog>
 
-<aside id="demo" hidden><p>미리보기예요. 등불은 예시이고, 쓴 글은 새로고침하면 사라져요.</p><button id="warp">개봉일로 넘겨보기</button><button id="toHost">진행자 화면 보기</button></aside>
+<dialog id="read" aria-labelledby="readNick"><div><h2 id="readNick"></h2><p id="readText"></p><p class="hint" id="readMeta"></p><div class="act"><button id="readEdit" class="main" hidden>수정하기</button><button id="readDone" hidden>읽음 표시</button><button data-close>닫기</button></div></div></dialog>
+
+<aside id="demo" hidden><p>미리보기예요. 등불은 예시이고, 쓴 글은 새로고침하면 사라져요.</p><button id="warp">마감 뒤로 넘겨보기</button><button id="toHost">밍쑨이 화면 보기</button></aside>
 <div id="toast" role="status" hidden></div>
 
 <script src="config.js"></script>
 <script>
 {
-const C=window.SITE_CONFIG||{}, OPEN=new Date(C.openAt||'2027-12-31T00:00:00+09:00'), DEMO=!C.firebase?.apiKey, MAX=300, LIMIT=C.lanternLimit||3;
+const C=window.SITE_CONFIG||{}, OPEN=new Date(C.openAt||'2027-12-31T00:00:00+09:00'), DEMO=!C.firebase?.apiKey, MAX=300, CAPMAX=500, SEAL=new Date(C.sealAt||'2027-01-01T00:00:00+09:00'), LIMIT=C.lanternLimit||3;
 const $=i=>document.getElementById(i), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const mem={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let warped=false;
-const now=()=>warped?OPEN.getTime()+1000:Date.now(), isOpen=()=>now()>=OPEN;
+let warped=0; /* 미리보기에서만: 1=마감 뒤, 2=개봉일 */
+const now=()=>warped===2?OPEN.getTime()+1000:warped===1?SEAL.getTime()+1000:Date.now(), isOpen=()=>now()>=OPEN, canEdit=()=>now()<SEAL;
+const sealDay=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric'}).format(new Date(SEAL-1));
 const when=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric'}).format(OPEN);
+const FONTS=['체리한스푼','콘콘체','윤탱체','다젤 도트'],ft=x=>'ft'+(FONTS[x?.font]?x.font:0);
 const letters=s=>[...s.replace(/\s/g,'')].length;
 let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4500)};
 
 const FULL=[`등불은 한 사람당 ${LIMIT}개까지 날릴 수 있어요.`];
+const CAPFULL=['타임캡슐은 한 사람당 1개만 묻을 수 있어요.'];let demoCode=null;
+const myCode=()=>DEMO?demoCode:mem.get('mineCap',[])[0]||null;
 /* ---------- 저장소: 미리보기(메모리) 또는 Firebase ---------- */
 const newId=()=>[...crypto.getRandomValues(new Uint8Array(10))].map(b=>b.toString(16).padStart(2,'0')).join('');
 function demoStore(){
   const L=[['달토끼','가족 모두 아프지 않고 웃는 한 해가 되기를'],['새벽라면','올해는 꼭 운전면허 따게 해주세요'],['익명',null],['구름빵','우리 고양이 오래오래 건강하자'],['민트초코단','다이어트 말고 근육 5kg 늘리기'],['익명','짝사랑이 이루어지게 해주세요'],['퇴근요정','이직 성공해서 칼퇴하는 삶'],['별사탕',null],['호빵','친구들이랑 바다 여행 가기'],['감귤농장','방송 오래오래 해주세요'],['자두','시험 합격 소식 들고 다시 올게요'],['익명','조금 더 다정한 사람이 되고 싶어요']]
-    .map(([nick,t],i)=>({id:'s'+i,nick,ok:!!t,text:t||undefined,hidden:t?null:'비공개 소원 예시',hue:i%4,at:Date.now()-i*5e5}));
+    .map(([nick,t],i)=>({id:'s'+i,nick,ok:!!t,font:i%4,text:t||undefined,hidden:t?null:'비공개 소원 예시',hue:i%6,at:Date.now()-i*5e5}));
   const K=[{id:'x',code:'EXAM-PLE2',nick:'달토끼',ok:true,text:'내년의 나야, 하고 싶던 일 시작했니?',at:Date.now()},{id:'y',code:'EXAM-PLE3',nick:'익명',ok:false,text:'비공개 캡슐 예시',hint:'우리집 강아지 이름은 보리',at:Date.now()}];
   let sent=0;
   return {async left(){return LIMIT-sent},async addLantern(d){if(sent>=LIMIT)throw FULL;sent++;const id=newId();L.unshift({id,...d,text:d.ok?d.text:undefined,at:Date.now()});return id},
-    async lanterns(){return L.slice(0,40)},
-    async addCapsule(id,d){K.unshift({id,...d,at:Date.now()})},
-    async getCapsule(id){return K.find(k=>k.id===id)||null},
+    async lanterns(){return L.slice(0,40)},async mine(ids){return L.filter(l=>ids.includes(l.id))},
+    async editLantern(id,d){Object.assign(L.find(l=>l.id===id),d,{text:d.ok?d.text:undefined})},
+    async addCapsule(id,d){if(demoCode)throw CAPFULL;demoCode=d.code;K.unshift({id,...d,at:Date.now()})},
+    async getCapsule(id){return K.find(k=>k.id===id)||null},async editCapsule(id,d){Object.assign(K.find(k=>k.id===id),{hint:undefined},d)},
     async login(){},async all(k){return[...(k==='lanterns'?L:K)]},
     async mark(k,id){(k==='lanterns'?L:K).find(x=>x.id===id).read=true},
     async del(k,id){const a=k==='lanterns'?L:K;a.splice(a.findIndex(x=>x.id===id),1)}};
@@ -234,15 +259,22 @@ async function fireStore(){
   const auth=async()=>{const U=await import(B+'auth.js'),a=U.getAuth(app);await a.authStateReady();return[U,a]};
   const count=async u=>{const s=await F.getDoc(F.doc(db,'quota',u));return s.exists()?s.data().n:0};
   return {async left(){const[,a]=await auth();return a.currentUser?Math.max(0,LIMIT-await count(a.currentUser.uid)):LIMIT},
-    async addLantern({nick,text,ok,hue}){
+    async addLantern({nick,text,ok,hue,font}){
       const[U,a]=await auth(),u=(a.currentUser||(await U.signInAnonymously(a)).user).uid,n=await count(u);if(n>=LIMIT)throw FULL;
       const r=F.doc(F.collection(db,'lanterns')),b=F.writeBatch(db);
-      b.set(r,{nick,ok,hue,at:at(),...(ok?{text}:{})});
-      b.set(F.doc(db,'quota',u),{n:n+1,last:r.id});
+      b.set(r,{nick,ok,hue,font,at:at(),...(ok?{text}:{})});
+      b.set(F.doc(db,'quota',u),{n:n+1,last:r.id});b.set(F.doc(db,'owners',r.id),{uid:u});
       if(!ok)b.set(F.doc(db,'secrets',r.id),{text});
       await b.commit();return r.id},
     async lanterns(){return(await F.getDocs(F.query(F.collection(db,'lanterns'),F.orderBy('at','desc'),F.limit(40)))).docs.map(row)},
-    async addCapsule(id,d){await F.setDoc(F.doc(db,'capsules',id),{...d,at:at()})},
+    async mine(ids){return(await Promise.all(ids.slice(0,LIMIT+3).map(i=>F.getDoc(F.doc(db,'lanterns',i))))).filter(s=>s.exists()).map(row)},
+    async editLantern(id,{nick,text,ok,hue,font}){await auth();const b=F.writeBatch(db),x=F.doc(db,'secrets',id);
+      b.update(F.doc(db,'lanterns',id),{nick,ok,hue,font,text:ok?text:F.deleteField()});ok?b.delete(x):b.set(x,{text});
+      try{await b.commit()}catch(e){throw e.code==='permission-denied'||e.code==='not-found'?['이 등불은 수정할 수 없어요. 지워졌거나 다른 기기에서 날린 등불일 수 있어요.']:e}},
+    async addCapsule(id,d){const[U,a]=await auth(),u=(a.currentUser||(await U.signInAnonymously(a)).user).uid,b=F.writeBatch(db);
+      b.set(F.doc(db,'capsules',id),{...d,at:at()});b.set(F.doc(db,'capQuota',u),{id});
+      try{await b.commit()}catch(e){throw e.code==='permission-denied'?CAPFULL:e}},
+    async editCapsule(id,{nick,text,ok,hint,font}){try{await F.updateDoc(F.doc(db,'capsules',id),{nick,text,ok,font,hint:hint||F.deleteField()})}catch(e){throw e.code==='permission-denied'||e.code==='not-found'?['이 캡슐은 수정할 수 없어요. 수정 기간이 끝났을 수 있어요.']:e}},
     async getCapsule(id){const s=await F.getDoc(F.doc(db,'capsules',id));return s.exists()?row(s):null},
     async login(){const[U,a]=await auth();await U.signInWithPopup(a,new U.GoogleAuthProvider())},
     async all(k){return(await F.getDocs(F.query(F.collection(db,k),F.orderBy('at','desc'),F.limit(500)))).docs.map(row)},
@@ -259,7 +291,7 @@ async function capId(code,pass){
   const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode('capsule:'+norm(code)),iterations:200000},k,256);
   return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 }
-const makeCode=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',c=[...crypto.getRandomValues(new Uint8Array(8))].map(b=>a[b%32]).join('');return c.slice(0,4)+'-'+c.slice(4)};
+const makeCode=()=>{const a='ABCDEFGHJKLMNPQRTUVWXY346789',c=[...crypto.getRandomValues(new Uint8Array(8))].map(b=>a[b%a.length]).join('');return c.slice(0,4)+'-'+c.slice(4)};
 
 /* ---------- 등불 하늘 ---------- */
 let fleet=[],fresh=null;const slots=new Map(); /* 등불마다 자리를 기억해서, 다시 그려도 움직이지 않게 */
@@ -280,15 +312,29 @@ function paint(){
     b.style.cssText=`left:${x}%;top:${y}%;--w:${Math.round((w<600?42:54)+a*(w<600?10:18))}px;--t:${4+t*4}s;--d:${-d*8}s`;
     if(y>42&&x>(w<900?0:20)&&x<(w<900?100:80))b.classList.add('mid');
     if(mine.includes(l.id))b.classList.add('mine');if(l.id===fresh)b.classList.add('up');
-    const sp=el('span');sp.innerHTML=lanSvg(Number(l.hue)%4||0);const rd=hostSky&&l.read;if(rd)b.classList.add('done');sp.append(el('b','',(rd?'읽음 · ':'')+l.nick));b.append(sp);
+    const sp=el('span');sp.innerHTML=lanSvg(Number(l.hue)%6||0);const rd=hostSky&&l.read;if(rd)b.classList.add('done');sp.append(el('b',ft(l),(rd?'읽음 · ':'')+l.nick));b.append(sp);
     b.setAttribute('aria-label',l.nick+'님의 등불 보기');b.onclick=()=>showLantern(l);return b}));
 }
+const isMine=l=>mem.get('mineLan',[]).includes(l.id),ownText=l=>mem.get('mineText',{})[l.id];
 const day=t=>new Date(t).toLocaleDateString('ko-KR');
-function showRead(nick,text,meta,stage,hue){$('readNick').innerHTML=hue==null?'':lanSvg(Number(hue)%4||0);$('readNick').append(nick);$('readText').textContent=text;$('readMeta').textContent=meta;$('read').classList.toggle('stage',!!stage);$('readDone').hidden=!stage;if(!$('read').open)$('read').showModal()}
-function showLantern(l){if(hostSky&&l.ok)return stage(l);const own=mem.get('mineText',{})[l.id];showRead(l.nick+'님의 소원',l.ok?l.text:own||'이 소원은 하늘만 알고 있어요.',day(l.at)+(l.ok?'':own?' · 나에게만 보여요':' · 비공개'),false,l.hue)}
+function showRead(nick,text,meta,stage,hue,x){$('readText').className=$('readNick').className=ft(x);$('readNick').innerHTML=hue==null?'':lanSvg(Number(hue)%6||0);$('readNick').append(nick);$('readText').textContent=text;$('readMeta').textContent=meta;$('read').classList.toggle('stage',!!stage);$('readDone').hidden=!stage;$('readEdit').hidden=true;if(!$('read').open)$('read').showModal()}
+function showLantern(l){if(hostSky&&l.ok)return stage(l);const own=ownText(l);showRead(l.nick+'님의 소원',l.ok?l.text:own||'이 소원은 하늘만 알고 있어요.',day(l.at)+(l.ok?'':own?' · 나에게만 보여요':' · 비공개'),false,l.hue,l);if(isMine(l)){$('readEdit').hidden=false;$('readEdit').onclick=()=>{$('read').close();openEdit(l)}}}
 async function loadSky(){try{fleet=await(await store).lanterns();paint()}catch{toast('등불을 불러오지 못했어요.')}}
 let rw=innerWidth,rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!==rw){rw=innerWidth;fresh=null;paint()}},200)});
-$('findMine').onclick=()=>{const m=mem.get('mineLan',[]),l=fleet.find(x=>m.includes(x.id));l?showLantern(l):toast(m.length?'내 등불은 이미 높이 올라가서 이 하늘에선 안 보여요.':'이 기기에서 날린 등불이 아직 없어요.')};
+$('findMine').onclick=async()=>{let a;try{a=await(await store).mine(mem.get('mineLan',[]))}catch(e){console.error(e);return toast('내 등불을 불러오지 못했어요.')}
+  if(!a.length)return toast('이 기기에서 날린 등불이 아직 없어요.');
+  $('mineRows').replaceChildren(...a.map(l=>{const r=el('article'),t=el('div'),b=el('button','','수정');r.innerHTML=lanSvg(Number(l.hue)%6||0);
+    t.append(el('small',ft(l),l.nick+(l.ok?'':' · 비공개')),el('p',ft(l),l.ok?l.text:ownText(l)||'비공개 소원'));b.setAttribute('aria-label',l.nick+' 등불 수정');b.onclick=()=>{$('mineBox').close();openEdit(l)};r.append(t,b);return r}));
+  $('mineBox').showModal()};
+/* 등불 수정: 새로 쓰던 글(draft)은 건드리지 않고, 닫으면 되돌림 */
+let editing=null,capEdit=null;
+function buryMode(id){capEdit=id;$('bTitle').textContent=id?'캡슐 수정하기':'내년의 나에게';$('bSend').textContent=id?'수정 저장':'땅에 묻기';$('passBox').hidden=$('passHint').hidden=!!id}
+$('bury').addEventListener('close',()=>{if(capEdit){buryMode(null);fill($('bury').querySelector('form'),draft.get().bury)}});
+function wishMode(l){editing=l;$('wTitle').textContent=l?'등불 수정하기':'소원을 적어주세요';$('wSend').textContent=l?'수정 저장':'날려 보내기'}
+function fill(f,d){f.reset();if(d){f.nick.value=d.nick;f.text.value=d.text;f.anon.checked=d.anon;f.ok.checked=d.ok;f.font.value=String(d.font||0);if(d.hint)f.hint.value=d.hint;if(d.hue!=null)f.hue.value=String(d.hue)}sync(f)}
+function openEdit(l){const f=$('wish').querySelector('form'),an=l.nick==='익명';wishMode(l);fill(f,{nick:an?'':l.nick,anon:an,ok:l.ok,text:(l.ok?l.text:ownText(l))||'',hue:l.hue,font:l.font});
+  f.querySelector('.err').textContent='';$('left').textContent='고쳐도 남은 등불 개수는 줄지 않아요.';f.querySelector('.main').disabled=false;$('wish').showModal()}
+$('wish').addEventListener('close',()=>{if(editing){wishMode(null);fill($('wish').querySelector('form'),draft.get().wish)}});
 
 /* ---------- 화면 전환 ---------- */
 function route(){
@@ -302,80 +348,93 @@ addEventListener('hashchange',route);
 function clock(){
   $$('.when').forEach(e=>e.textContent=when);const o=isOpen();document.body.classList.toggle('open',o);const k=t=>Math.floor((+t+324e5)/864e5);
   $('ddTitle').textContent=o?'캡슐이 열렸어요':'캡슐이 열리기까지';$('dday').textContent=o?'개봉':'D-'+Math.max(1,k(OPEN)-k(now()));
-  $('ddNote').textContent=o?'보관번호와 비밀번호로 내 캡슐을 꺼내보세요.':when+'에 열려요. 그전에는 아무도 사이트에서 꺼내볼 수 없어요.';
-  $$('[data-open=bury]').forEach(b=>{b.disabled=o});
+  const ed=canEdit(),c=myCode();
+  $('ddNote').textContent=o?'보관번호와 비밀번호로 내 캡슐을 꺼내보세요.':ed?`${sealDay} 밤 12시까지 묻고 고칠 수 있어요. 그 뒤에는 봉인되어 ${when}에 열려요.`:`캡슐이 모두 봉인됐어요. ${when}에 다시 만나요.`;
+  $$('[data-open=bury]').forEach(b=>{b.disabled=!ed&&!c;b.textContent=c?'내 보관번호 보기':ed?'타임캡슐 묻기':'묻기 마감'});
+  $('digBtn').textContent=ed?'내 캡슐 수정하기':'내 캡슐 열기';
 }
 setInterval(clock,30000);
 
 /* ---------- 폼 ---------- */
-$('wish').querySelector('.hues').insertAdjacentHTML('beforeend',['주황','노랑','분홍','옥색'].map((n,i)=>`<label><input type="radio" name="hue" id="hue${i}" value="${i}" aria-label="${n}"${i?'':' checked'}>${lanSvg(i)}</label>`).join(''));
-$$('[data-open]').forEach(b=>b.onclick=()=>{const d=$(b.dataset.open);
-  if(d.id==='dig'){const m=mem.get('mineCap',[]);if(!$('dCode').value&&m[0])$('dCode').value=m[0];$('digNote').textContent=isOpen()?'묻을 때 받은 보관번호가 필요해요.':'아직은 열 수 없어요. '+when+'에 다시 와주세요.';d.querySelector('.main').disabled=!isOpen()}
+$$('.fonts').forEach((s,k)=>s.insertAdjacentHTML('beforeend',FONTS.map((n,i)=>`<label><input type="radio" name="font" id="font${k}${i}" value="${i}"${i?'':' checked'}><span class="ft${i}">${n}</span></label>`).join('')));
+$('wish').querySelector('.hues').insertAdjacentHTML('beforeend',['주황','노랑','분홍','옥색','보라','하늘'].map((n,i)=>`<label><input type="radio" name="hue" id="hue${i}" value="${i}" aria-label="${n}"${i?'':' checked'}>${lanSvg(i)}</label>`).join(''));
+$$('[data-open]').forEach(b=>b.onclick=()=>{const d=$(b.dataset.open);if(d.id==='bury'&&myCode())return showSlip('이미 캡슐을 묻었어요',myCode());
+  if(d.id==='dig'){const m=myCode();if(!$('dCode').value&&m)$('dCode').value=m;const e=canEdit();$('digTitle').textContent=e?'내 캡슐 수정하기':'내 캡슐 열기';$('digSend').textContent=e?'불러오기':'열어보기';$('digNote').textContent=e?`묻을 때 받은 보관번호와 비밀번호를 넣어주세요. ${sealDay} 밤 12시까지 고칠 수 있어요.`:isOpen()?'묻을 때 받은 보관번호가 필요해요.':'캡슐이 봉인됐어요. '+when+'에 다시 와주세요.';d.querySelector('.main').disabled=!e&&!isOpen()}
   if(d.id==='wish')showLeft();
   d.querySelector('.err').textContent='';d.showModal()});
 async function showLeft(){const p=$('left'),b=$('wish').querySelector('.main');p.textContent=`한 사람당 ${LIMIT}개까지 날릴 수 있어요.`;b.disabled=false;
   try{const n=await(await store).left();p.textContent=n?`한 사람당 ${LIMIT}개까지 날릴 수 있어요. 지금 ${n}개 남았어요.`:`등불 ${LIMIT}개를 모두 날렸어요. 하늘에서 내 등불을 찾아보세요.`;b.disabled=!n}catch(e){console.error(e)}}
 $$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 const draft={get(){try{return JSON.parse(sessionStorage.draft||'{}')}catch{return{}}},set(v){try{sessionStorage.draft=JSON.stringify(v)}catch{}}};
-function sync(f){const n=letters(f.text.value),c=f.querySelector('.cnt');c.textContent=`${n} / ${MAX}자 (띄어쓰기 제외)`;c.classList.toggle('over',n>MAX);f.nick.disabled=f.anon.checked}
+const maxOf=f=>f.pass?CAPMAX:MAX;
+function sync(f){const n=letters(f.text.value),c=f.querySelector('.cnt'),m=maxOf(f);c.textContent=`${n} / ${m}자 (띄어쓰기 제외)`;c.classList.toggle('over',n>m);f.text.className='ft'+(f.font.value||0);f.nick.disabled=f.anon.checked}
 ['wish','bury'].forEach(id=>{const f=$(id).querySelector('form'),d=draft.get()[id];
-  if(d){f.nick.value=d.nick;f.text.value=d.text;f.anon.checked=d.anon;f.ok.checked=d.ok}sync(f);
-  f.addEventListener('input',()=>{sync(f);draft.set({...draft.get(),[id]:{nick:f.nick.value,text:f.text.value,anon:f.anon.checked,ok:f.ok.checked}})});
+  if(d){f.nick.value=d.nick;f.text.value=d.text;f.anon.checked=d.anon;f.ok.checked=d.ok;f.font.value=String(d.font||0)}sync(f);
+  f.addEventListener('input',()=>{sync(f);if(id==='wish'?editing:capEdit)return;draft.set({...draft.get(),[id]:{nick:f.nick.value,text:f.text.value,anon:f.anon.checked,ok:f.ok.checked,font:+f.font.value}})});
 });
 function check(f){
-  const nick=f.anon.checked?'익명':f.nick.value.trim(),text=f.text.value.trim(),n=letters(text);
+  const nick=f.anon.checked?'익명':f.nick.value.trim(),text=f.text.value.trim(),n=letters(text),m=maxOf(f);
   if(!nick)throw['닉네임을 적거나 익명을 선택해 주세요.',f.nick];if(!n)throw['내용을 적어주세요.',f.text];
-  if(n>MAX)throw[`띄어쓰기를 빼고 ${MAX}자까지예요. ${n-MAX}자를 줄여주세요.`,f.text];return{nick,text,ok:f.ok.checked};
+  if(n>m)throw[`띄어쓰기를 빼고 ${m}자까지예요. ${n-m}자를 줄여주세요.`,f.text];return{nick,text,ok:f.ok.checked,font:+f.font.value};
 }
 function onSend(id,fn){const f=$(id).querySelector('form'),b=f.querySelector('.main'),er=f.querySelector('.err');f.noValidate=true;
   f.addEventListener('submit',async e=>{e.preventDefault();if(b.disabled)return;er.textContent='';b.disabled=true;
     try{await fn(f)}catch(x){if(Array.isArray(x)){er.textContent=x[0];x[1]?.focus()}else{console.error(x);er.textContent='저장소와 통신하지 못했어요. 쓴 글은 그대로 있으니 잠시 뒤 다시 눌러주세요.'}}
     b.disabled=false})}
 const clear=(id,f)=>{f.reset();sync(f);const d=draft.get();delete d[id];draft.set(d)};
-onSend('wish',async f=>{const d={...check(f),hue:+f.hue.value},id=await(await store).addLantern(d);
-  mem.set('mineLan',[id,...mem.get('mineLan',[])].slice(0,50));if(!d.ok)mem.set('mineText',{...mem.get('mineText',{}),[id]:d.text});
+const keepText=(id,d)=>{const m=mem.get('mineText',{});if(d.ok)delete m[id];else m[id]=d.text;mem.set('mineText',m)};
+function showSlip(t,c){$('slipTitle').textContent=t;$('slipCode').textContent=c;$('slipNote').textContent='';$('slipEdit').hidden=!canEdit();$('slip').showModal()}
+$('slipEdit').onclick=()=>{$('slip').close();$('digBtn').click()};
+onSend('wish',async f=>{const d={...check(f),hue:+f.hue.value};
+  if(editing){const l=editing;await(await store).editLantern(l.id,d);keepText(l.id,d);
+    fleet=fleet.map(x=>x.id===l.id?{...x,...d,text:d.ok?d.text:undefined}:x);fresh=null;paint();$('wish').close();return toast('등불을 고쳤어요.')}
+  const id=await(await store).addLantern(d);
+  mem.set('mineLan',[id,...mem.get('mineLan',[])].slice(0,50));keepText(id,d);
   clear('wish',f);$('wish').close();location.hash='sky';fresh=id;
-  fleet=[{id,nick:d.nick,ok:d.ok,hue:d.hue,text:d.ok?d.text:undefined,at:Date.now()},...fleet.filter(l=>l.id!==id)];paint();toast('등불이 하늘로 올라가고 있어요.')});
-onSend('bury',async f=>{const d=check(f),p=f.pass.value;if(p.length<4)throw['비밀번호를 4자 이상 적어주세요.',f.pass];
-  if(isOpen())throw['캡슐이 이미 열려서 더 묻을 수 없어요.'];
+  fleet=[{id,nick:d.nick,ok:d.ok,hue:d.hue,font:d.font,text:d.ok?d.text:undefined,at:Date.now()},...fleet.filter(l=>l.id!==id)];paint();toast('등불이 하늘로 올라가고 있어요.')});
+onSend('bury',async f=>{const d=check(f),p=f.pass.value;if(!canEdit())throw[`${sealDay} 밤 12시에 마감돼서 더 묻거나 고칠 수 없어요.`];
+  if(capEdit){const h=f.hint.value.trim();await(await store).editCapsule(capEdit,{...d,...(h?{hint:h}:{})});$('bury').close();return toast('캡슐을 고쳤어요.')}
+  if(p.length<4)throw['비밀번호를 4자 이상 적어주세요.',f.pass];
   const code=makeCode();await(await store).addCapsule(await capId(code,p),{...d,code,...(f.hint.value.trim()?{hint:f.hint.value.trim()}:{})});
   mem.set('mineCap',[code,...mem.get('mineCap',[])].slice(0,20));clear('bury',f);$('bury').close();location.hash='soil';
   const g=$('bigCap');g.classList.remove('drop');g.getBoundingClientRect();g.classList.add('drop');
-  $('slipCode').textContent=code;$('slipNote').textContent='';$('slip').showModal()});
-onSend('dig',async f=>{if(!isOpen())throw['아직 열 수 없어요.'];if(norm(f.code.value).length!==8)throw['보관번호 8자리를 확인해 주세요.',f.code];
-  const c=await(await store).getCapsule(await capId(f.code.value,f.pass.value));if(!c)throw['맞는 캡슐이 없어요. 보관번호와 비밀번호를 다시 확인해 주세요.',f.pass];
-  f.reset();$('dig').close();showRead(c.nick+'님의 타임캡슐',c.text,day(c.at)+'에 묻은 캡슐')});
+  clock();showSlip('캡슐을 묻었어요',code)});
+onSend('dig',async f=>{const ed=canEdit();if(!ed&&!isOpen())throw['아직 열 수 없어요.'];if(norm(f.code.value).length!==8)throw['보관번호 8자리를 확인해 주세요.',f.code];
+  const id=await capId(f.code.value,f.pass.value),c=await(await store).getCapsule(id);if(!c)throw['맞는 캡슐이 없어요. 보관번호와 비밀번호를 다시 확인해 주세요.',f.pass];
+  f.reset();$('dig').close();
+  if(ed){const b=$('bury').querySelector('form'),an=c.nick==='익명';buryMode(id);fill(b,{nick:an?'':c.nick,anon:an,ok:c.ok,text:c.text,hint:c.hint,font:c.font});b.querySelector('.err').textContent='';return $('bury').showModal()}
+  showRead(c.nick+'님의 타임캡슐',c.text,day(c.at)+'에 묻은 캡슐',false,null,c)});
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('slipCode').textContent);$('slipNote').textContent='복사했어요. 메모장이나 나에게 보내는 메시지에 붙여두세요.'}catch{$('slipNote').textContent='복사가 막혀 있어요. 화면을 캡처해 주세요.'}};
 
-/* ---------- 진행자 화면 ---------- */
+/* ---------- 밍쑨이 화면 ---------- */
 let kind='lanterns',list=[],cur=null,hostSky=false;
-/* 진행자 하늘: 낭독에 동의한 등불. 읽어도 계속 떠 있고, 들어올 때 안 읽은 것부터 자리를 채움 */
+/* 밍쑨이 하늘: 낭독에 동의한 등불. 읽어도 계속 떠 있고, 들어올 때 안 읽은 것부터 자리를 채움 */
 function hostFleet(){const a=list.filter(x=>x.ok);fleet=[...a.filter(x=>!x.read),...a.filter(x=>x.read)];fresh=null;paint()}
 function setHostSky(v){hostSky=v;$('hostBack').hidden=!v;$('findMine').hidden=v;$$('#sky [data-open]').forEach(b=>b.hidden=v)}
 $('skyMode').onclick=()=>{if(!list.some(x=>x.ok))return toast('낭독에 동의한 등불이 아직 없어요.');setHostSky(true);hostFleet();location.hash='sky'};
 $('hostBack').onclick=()=>location.hash='host';
 const sealed=()=>kind==='capsules'&&!isOpen();
 async function enterHost(){$('gate').hidden=true;$('desk').hidden=false;await loadHost()}
-async function loadHost(){const k=kind;try{const r=await(await store).all(k);if(k===kind){list=r;rows()}}catch(e){console.error(e);$('desk').hidden=true;$('gate').hidden=false;toast('볼 권한이 없어요. 진행자 이메일 설정을 확인해 주세요.')}}
+async function loadHost(){const k=kind;try{const r=await(await store).all(k);if(k===kind){list=r;rows()}}catch(e){console.error(e);$('desk').hidden=true;$('gate').hidden=false;toast('볼 권한이 없어요. 밍쑨이 이메일 설정을 확인해 주세요.')}}
 function rows(){
   const q=$('q').value.trim().toLowerCase(),vis=list.filter(x=>(!$('onlyOk').checked||x.ok)&&(!$('onlyNew').checked||!x.read)&&(!q||[x.nick,x.code,x.hint,x.ok&&!sealed()?x.text:''].join(' ').toLowerCase().includes(q)));
   $('tally').textContent=`최근 ${list.length}개 중 낭독 동의 ${list.filter(x=>x.ok).length}개${sealed()?' · 내용은 '+when+'에 보여요':''}`;
   $('skyMode').hidden=kind!=='lanterns';$('draw').disabled=sealed()||!list.some(x=>x.ok&&!x.read);
-  $('rows').replaceChildren(...vis.map(x=>{const a=el('article',x.read?'done':''),n=el('div','',x.nick),p=el('p',x.ok&&!sealed()?'':'off',!x.ok?'낭독에 동의하지 않은 글이라 가렸어요.':sealed()?'아직 봉인되어 있어요.':x.text),t=el('div','acts');
+  $('rows').replaceChildren(...vis.map(x=>{const a=el('article',x.read?'done':''),n=el('div','',x.nick),p=el('p',x.ok&&!sealed()?ft(x):'off',!x.ok?'낭독에 동의하지 않은 글이라 가렸어요.':sealed()?'아직 봉인되어 있어요.':x.text),t=el('div','acts');
     n.append(el('small','',day(x.at)+(x.code?' · '+x.code:'')+(x.read?' · 읽음':'')));
     if(x.ok&&!sealed()){const r=el('button','','크게 보기');r.onclick=()=>stage(x);t.append(r)}
-    if(x.hint){const h=el('button','','힌트 보기');h.onclick=()=>{const o=n.querySelector('.hn');if(o){o.remove();h.textContent='힌트 보기'}else{n.append(el('small','hn','힌트: '+x.hint));h.textContent='힌트 숨기기'}};t.append(h)}
+    if(x.hint){const h=el('button','','이야기 보기');h.onclick=()=>{const o=n.querySelector('.hn');if(o){o.remove();h.textContent='이야기 보기'}else{n.append(el('small','hn','나만 아는 이야기: '+x.hint));h.textContent='이야기 숨기기'}};t.append(h)}
     const d=el('button','','삭제');d.onclick=async()=>{if(!d.dataset.sure){d.dataset.sure=1;d.textContent='정말 삭제';setTimeout(()=>{delete d.dataset.sure;d.textContent='삭제'},4000);return}
       try{await(await store).del(kind,x.id);list=list.filter(y=>y!==x);rows();loadSky()}catch{toast('삭제하지 못했어요.')}};t.append(d);a.append(n,p,t);return a}));
   if(!vis.length)$('rows').append(el('p','off','조건에 맞는 글이 없어요.'));
 }
-function stage(x){cur=x;showRead(x.nick+'님',x.text,day(x.at)+(x.read?' · 읽음':''),true,x.hue);$('readDone').hidden=!!x.read}
+function stage(x){cur=x;showRead(x.nick+'님',x.text,day(x.at)+(x.read?' · 읽음':''),true,x.hue,x);$('readDone').hidden=!!x.read}
 $('readDone').onclick=async()=>{try{await(await store).mark(kind,cur.id);cur.read=true;rows();if(hostSky)paint();$('read').close()}catch{toast('표시하지 못했어요.')}};
 $('draw').onclick=()=>{const a=list.filter(x=>x.ok&&!x.read);if(a.length)stage(a[Math.floor(Math.random()*a.length)])};
 $$('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;list=[];$$('[data-kind]').forEach(c=>c.setAttribute('aria-pressed',c===b));loadHost()});
 ['q','onlyOk','onlyNew'].forEach(i=>$(i).addEventListener('input',rows));$('reload').onclick=loadHost;
 $('login').onclick=async()=>{try{await(await store).login();await enterHost()}catch(e){console.error(e);toast('로그인하지 못했어요. 팝업 차단을 확인해 주세요.')}};
-$('warp').onclick=()=>{warped=!warped;$('warp').textContent=warped?'오늘로 돌아가기':'개봉일로 넘겨보기';clock();location.hash='soil'};
+$('warp').onclick=()=>{warped=(warped+1)%3;$('warp').textContent=['마감 뒤로 넘겨보기','개봉일로 넘겨보기','오늘로 돌아가기'][warped];clock();location.hash='soil'};
 $('toHost').onclick=()=>location.hash='host';
 route();clock();loadSky();
 }
