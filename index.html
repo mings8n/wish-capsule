@@ -117,7 +117,7 @@ nav a{color:var(--cream);text-decoration:none;padding:0 18px;line-height:44px;bo
 #skyNote{position:absolute;bottom:calc(100% + 10px);left:50%;translate:-50%;width:max-content;max-width:calc(100vw - 32px);background:#ffb3be;color:var(--ink);border-radius:99px;padding:6px 18px;text-align:center}.lan.no b{background:#ffb3be;color:var(--ink)}
 .dock button:not(.main){background:#2f4f82f0}
 #soil{text-align:center;display:grid;align-content:center;justify-items:center;gap:12px;padding-bottom:110px;overflow:auto}
-#soil .big{font-size:clamp(64px,17vw,150px);line-height:1;color:var(--mint)}#soil .cap{width:min(290px,60vw);height:auto;margin-top:12px}#soil p{max-width:32em}
+#soil .big{font-size:clamp(64px,17vw,150px);line-height:1;color:var(--mint)}#soil .cap{width:min(290px,60vw);height:auto;margin-top:12px}#soil p{max-width:32em}#ddNote{white-space:pre-line}
 #demo{position:fixed;z-index:4;left:12px;bottom:max(84px,14vh);background:var(--cream);color:var(--ink);border-radius:14px;padding:10px 14px;font-size:16px;line-height:1.35;width:210px}
 #demo button{background:var(--ink);color:var(--cream);font-size:16px;width:100%;margin-top:6px;padding:4px 10px}
 #toast{position:fixed;z-index:9;top:76px;left:50%;translate:-50%;background:var(--cream);color:var(--ink);border-radius:14px;padding:12px 20px;width:max-content;max-width:calc(100vw - 32px)}
@@ -361,7 +361,7 @@ function clock(){
   $$('.when').forEach(e=>e.textContent=when);const o=isOpen();document.body.classList.toggle('open',o);const k=t=>Math.floor((+t+324e5)/864e5);
   $('ddTitle').textContent=o?'캡슐이 열렸어요':'캡슐이 열리기까지';$('dday').textContent=o?'개봉':'D-'+Math.max(1,k(OPEN)-k(now()));
   const ed=canEdit(),c=myCode();
-  $('ddNote').textContent=o?'보관번호와 비밀번호로 내 캡슐을 꺼내보세요.':ed?`${sealDay} 밤 12시까지 묻고 고칠 수 있어요. 그 뒤에는 봉인되어 ${when}에 열려요.`:`캡슐이 모두 봉인됐어요. ${when}에 다시 만나요, 밍식이들!`;
+  $('ddNote').textContent=o?'보관번호와 비밀번호로 내 캡슐을 꺼내보세요.':ed?`${sealDay} 밤 12시까지 묻고 고칠 수 있어요.\n그 뒤에는 봉인되어 ${when}에 열려요.`:`캡슐이 모두 봉인됐어요. ${when}에 다시 만나요, 밍식이들!`;
   $$('[data-open=bury]').forEach(b=>{b.disabled=!ed&&!c;b.textContent=c?'내 보관번호 보기':ed?'타임캡슐 묻기':'묻기 마감'});
   $('digBtn').textContent=ed?'내 캡슐 수정하기':'내 캡슐 열기';
 }
