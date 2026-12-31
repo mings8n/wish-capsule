@@ -114,7 +114,7 @@ nav a{color:var(--cream);text-decoration:none;padding:0 18px;line-height:44px;bo
 #home>div:first-child{padding-top:64px}#home p{max-width:30em}#home>div:first-child p{color:var(--ink)}
 #home .cap{width:clamp(130px,20vh,220px);height:auto}
 .dock{position:fixed;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding-inline:16px}
-#skyNote{position:absolute;bottom:calc(100% + 10px);left:50%;translate:-50%;width:max-content;max-width:calc(100vw - 32px);background:#ffb3be;color:var(--ink);border-radius:99px;padding:6px 18px;text-align:center}.lan.no b{background:#ffb3be;color:var(--ink)}
+#skyTop{position:absolute;bottom:calc(100% + 10px);left:0;right:0;display:grid;gap:8px;justify-items:center;pointer-events:none}#skyNote{max-width:calc(100vw - 32px);background:#ffb3be;color:var(--ink);border-radius:99px;padding:6px 18px;text-align:center}#pager{display:flex;gap:4px;align-items:center;background:#fffaf0;color:var(--ink);border-radius:99px;padding:4px;pointer-events:auto}#pager span{min-width:72px;text-align:center}.dock #pager button{background:var(--ink);color:var(--cream)}.lan.no b{background:#ffb3be;color:var(--ink)}
 .dock button:not(.main){background:#2f4f82f0}
 #soil{text-align:center;display:grid;align-content:center;justify-items:center;gap:12px;padding-bottom:110px;overflow:auto}
 #soil .big{font-size:clamp(64px,17vw,150px);line-height:1;color:var(--mint)}#soil .cap{width:min(290px,60vw);height:auto;margin-top:12px}#soil p{max-width:32em}#ddNote{white-space:pre-line}
@@ -131,7 +131,7 @@ nav a{color:var(--cream);text-decoration:none;padding:0 18px;line-height:44px;bo
 <div><svg class="cap" viewBox="0 0 200 90" aria-hidden="true"><use href="#cap"/></svg><button class="main mint" data-open="bury">타임캡슐 묻기</button><p><span class="when"></span>에 열려요</p></div>
 </section>
 <section class="view" id="sky" hidden><h2 class="sr" style="position:absolute;clip-path:inset(50%)">등불 하늘</h2>
-<div class="dock"><button class="main" data-open="wish">등불 날리기</button><button id="findMine">내 등불 찾기</button><button id="hostBack" hidden>밍쑨이 화면으로</button><p id="skyNote" hidden>관리용 하늘이에요. 방송에 띄우지 마세요!</p></div></section>
+<div class="dock"><button class="main" data-open="wish">등불 날리기</button><button id="findMine">내 등불 찾기</button><button id="hostBack" hidden>밍쑨이 화면으로</button><div id="skyTop"><p id="skyNote" hidden>관리용 하늘이에요. 방송에 띄우지 마세요!</p><div id="pager" hidden><button id="pgPrev">이전</button><span id="pgNo" role="status"></span><button id="pgNext">다음</button></div></div></div></section>
 <section class="view" id="soil" hidden>
 <h2 id="ddTitle">캡슐이 열리기까지</h2><div class="big" id="dday"></div><p id="ddNote"></p><svg class="cap" id="bigCap" viewBox="0 0 200 90" aria-hidden="true"><use href="#cap"/></svg>
 <div class="dock"><button class="main mint" id="buryBtn" data-open="bury">타임캡슐 묻기</button><button data-open="dig" id="digBtn">내 캡슐 열기</button></div></section>
@@ -280,7 +280,7 @@ async function fireStore(){
     async editCapsule(id,{nick,text,ok,hint,font}){try{await F.updateDoc(F.doc(db,'capsules',id),{nick,text,ok,font,hint:hint||F.deleteField()})}catch(e){throw e.code==='permission-denied'||e.code==='not-found'?['이 캡슐은 수정할 수 없어요. 수정 기간이 끝났을 수 있어요.']:e}},
     async getCapsule(id){const s=await F.getDoc(F.doc(db,'capsules',id));return s.exists()?row(s):null},
     async login(){const[U,a]=await auth();await U.signInWithPopup(a,new U.GoogleAuthProvider())},
-    async all(k){return(await F.getDocs(F.query(F.collection(db,k),F.orderBy('at','desc'),F.limit(500)))).docs.map(row)},
+    async all(k){return(await F.getDocs(F.query(F.collection(db,k),F.orderBy('at','desc'),F.limit(2000)))).docs.map(row)},
     async secret(id){const s=await F.getDoc(F.doc(db,'secrets',id));return s.exists()?s.data().text:null},
     async one(k,id){const s=await F.getDoc(F.doc(db,k,id));return s.exists()?row(s):null},
     async mark(k,id,v){await F.updateDoc(F.doc(db,k,id),{read:v})},
@@ -304,6 +304,8 @@ const makeCode=()=>{const a='ABCDEFGHJKLMNPQRTUVWXY346789',c=[...crypto.getRando
 /* ---------- 등불 하늘 ---------- */
 let fleet=[],fresh=null;const slots=new Map(); /* 등불마다 자리를 기억해서, 다시 그려도 움직이지 않게 */
 const lanSvg=h=>`<svg class="h${h}" viewBox="0 0 80 100" aria-hidden="true"><use href="#lantern"/></svg>`;
+let page=0;
+$('pgPrev').onclick=()=>{page--;fresh=null;paint()};$('pgNext').onclick=()=>{page++;fresh=null;paint()};
 function paint(){
   const w=innerWidth,cols=w<600?4:w<1000?7:10,rows=w<600?5:4,cells=[];
   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)cells.push([c,r]);
@@ -311,7 +313,9 @@ function paint(){
   for(let i=cells.length-1;i;i--){const j=Math.floor(rnd()*(i+1));[cells[i],cells[j]]=[cells[j],cells[i]]}
   const mine=mem.get('mineLan',[]);
   const spots=cells.map(([c,r])=>({x:(c+.5+(rnd()-.5)*.4)/cols*100,y:20+(r+(rnd()-.5)*.35)/rows*58,a:rnd(),t:rnd(),d:rnd()}));
-  const show=fleet.slice(0,cells.length),ids=new Set(show.map(l=>l.id));
+  const pages=Math.max(1,Math.ceil(fleet.length/cells.length));page=Math.min(Math.max(page,0),pages-1);
+  $('pager').hidden=pages<2;$('pgNo').textContent=`${page+1} / ${pages}`;$('pgPrev').disabled=!page;$('pgNext').disabled=page===pages-1;
+  const show=fleet.slice(page*cells.length,(page+1)*cells.length),ids=new Set(show.map(l=>l.id));
   for(const [id,i] of slots)if(!ids.has(id)||i>=cells.length)slots.delete(id);
   const used=new Set(slots.values());let next=0;
   for(const l of show)if(!slots.has(l.id)){while(used.has(next))next++;used.add(next);slots.set(l.id,next)}
@@ -330,7 +334,7 @@ const arm=(b,fn)=>{b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textCon
 const day=t=>new Date(t).toLocaleDateString('ko-KR');
 function showRead(nick,text,meta,stage,hue,x){$('readText').className=$('readNick').className=ft(x);$('readNick').innerHTML=hue==null?'':lanSvg(Number(hue)%6||0);$('readNick').append(nick);$('readText').textContent=text;$('readMeta').textContent=meta;$('read').classList.toggle('stage',!!stage);$('readDone').hidden=$('readDel').hidden=!stage;disarm($('readDel'));$('readEdit').hidden=true;if(!$('read').open)$('read').showModal()}
 function showLantern(l){if(hostSky&&(l.ok||admin))return stage(l);const own=ownText(l);showRead(l.nick+'님의 소원',l.ok?l.text:own?'비공개로 날린 내 소원이에요. 내용은 수정하기를 누르면 보여요.':'이 소원은 하늘만 알고 있어요.',day(l.at)+(l.ok?'':' · 비공개'),false,l.hue,l);if(isMine(l)){$('readEdit').hidden=false;$('readEdit').onclick=()=>{$('read').close();openEdit(l)}}}
-async function loadSky(){try{fleet=await(await store).lanterns();paint()}catch{toast('등불을 불러오지 못했어요.')}}
+async function loadSky(){try{page=0;fleet=await(await store).lanterns();paint()}catch{toast('등불을 불러오지 못했어요.')}}
 let rw=innerWidth,rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!==rw){rw=innerWidth;fresh=null;paint()}},200)});
 $('findMine').onclick=async()=>{let a;try{a=await(await store).mine(mem.get('mineLan',[]))}catch(e){console.error(e);return toast('내 등불을 불러오지 못했어요.')}
   if(!a.length)return toast('이 기기에서 날린 등불이 아직 없어요.');
@@ -402,7 +406,7 @@ onSend('wish',async f=>{const d={...check(f),hue:+f.hue.value};
     fleet=fleet.map(x=>x.id===l.id?{...x,...d,text:d.ok?d.text:undefined}:x);fresh=null;paint();$('wish').close();return toast('등불을 고쳤어요.')}
   const id=await(await store).addLantern(d);
   mem.set('mineLan',[id,...mem.get('mineLan',[])].slice(0,50));keepText(id,d);
-  clear('wish',f);$('wish').close();location.hash='sky';fresh=id;
+  clear('wish',f);$('wish').close();location.hash='sky';fresh=id;page=0;
   fleet=[{id,nick:d.nick,ok:d.ok,hue:d.hue,font:d.font,text:d.ok?d.text:undefined,at:Date.now()},...fleet.filter(l=>l.id!==id)];paint();toast('밍식이의 등불이 하늘로 올라가고 있어요.')});
 onSend('bury',async f=>{const d=check(f),p=f.pass.value;if(!canEdit())throw[`${sealDay} 밤 12시에 마감돼서 더 묻거나 고칠 수 없어요.`];
   if(capEdit){const h=f.hint.value.trim();await(await store).editCapsule(capEdit,{...d,...(h?{hint:h}:{})});$('bury').close();return toast('캡슐을 고쳤어요.')}
@@ -429,7 +433,7 @@ async function loadHidden(){const a=list.filter(x=>!x.ok&&!hid.has(x.id));if(!ad
   const st=await store,t=await Promise.all(a.map(x=>st.secret(x.id).catch(e=>(console.error(e),null))));if(!admin)return;a.forEach((x,i)=>hid.set(x.id,t[i]||'내용을 불러오지 못했어요.'));rows()}
 const bodyOf=x=>sealed()?null:x.ok?x.text:!admin?null:kind==='lanterns'?hid.get(x.id)||'불러오는 중이에요.':x.text;
 /* 밍쑨이 하늘: 낭독에 동의한 등불. 읽어도 계속 떠 있고, 들어올 때 안 읽은 것부터 자리를 채움 */
-function hostFleet(){const a=list.filter(x=>x.ok||admin);fleet=[...a.filter(x=>!x.read),...a.filter(x=>x.read)];fresh=null;paint()}
+function hostFleet(){const a=list.filter(x=>x.ok||admin);fleet=[...a.filter(x=>!x.read),...a.filter(x=>x.read)];fresh=null;page=0;paint()}
 function setHostSky(v){hostSky=v;$('skyNote').hidden=!(v&&admin);$('hostBack').hidden=!v;$('findMine').hidden=v;$$('#sky [data-open]').forEach(b=>b.hidden=v)}
 $('skyMode').onclick=()=>{if(!list.some(x=>x.ok||admin))return toast(admin?'등불이 아직 없어요.':'낭독에 동의한 등불이 아직 없어요.');setHostSky(true);hostFleet();location.hash='sky'};
 $('hostBack').onclick=()=>location.hash='host';
