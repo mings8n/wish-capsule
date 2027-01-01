@@ -5,6 +5,9 @@ window.SITE_CONFIG = {
   // 타임캡슐 묻기와 수정이 끝나는 시각 (2026년 12월 31일 밤 12시). 바꾸면 firestore.rules의 sealAt()도 똑같이 바꿔야 해요.
   sealAt: '2027-01-01T00:00:00+09:00',
 
+  // 등불을 받는 중이면 true, 마감이면 false. 바꾸면 firestore.rules의 lanternsOpen()도 똑같이 바꿔야 해요.
+  lanternsOpen: false,
+
   // 한 사람당 날릴 수 있는 등불 수. 바꾸면 firestore.rules의 lanternLimit()도 똑같이 바꿔야 해요.
   lanternLimit: 3,
 
